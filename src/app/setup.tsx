@@ -21,6 +21,7 @@ export default function SetupScreen() {
   const { t } = useTranslation();
   const couple = useCoupleStore((s) => s.couple);
   const setCouple = useCoupleStore((s) => s.setCouple);
+  const seedRewards = useCoupleStore((s) => s.seedRewards);
   const [nameA, setNameA] = useState(couple?.nameA ?? '');
   const [nameB, setNameB] = useState(couple?.nameB ?? '');
   const [language, setLanguage] = useState<Language>(couple?.language ?? deviceLanguage());
@@ -39,6 +40,8 @@ export default function SetupScreen() {
       return;
     }
     setCouple({ nameA: a, nameB: b, language });
+    // First setup only: start with a few suggested rewards in the chosen language.
+    seedRewards(i18n.getFixedT(language)('rewards.defaults', { returnObjects: true }) as string[]);
     router.dismissTo('/');
   };
 

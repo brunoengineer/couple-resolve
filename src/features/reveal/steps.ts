@@ -8,9 +8,13 @@ export type RevealStep =
   | { kind: 'strengths'; partner: Partner }
   | { kind: 'suspense' }
   | { kind: 'result' }
+  | { kind: 'ticket' }
   | { kind: 'details' };
 
-export function makeRevealSteps(coinFlip: () => boolean = () => Math.random() < 0.5): RevealStep[] {
+export function makeRevealSteps(
+  coinFlip: () => boolean = () => Math.random() < 0.5,
+  { withTicket = false }: { withTicket?: boolean } = {},
+): RevealStep[] {
   const first: Partner = coinFlip() ? 'b' : 'a';
   const second: Partner = first === 'a' ? 'b' : 'a';
   return [
@@ -18,6 +22,7 @@ export function makeRevealSteps(coinFlip: () => boolean = () => Math.random() < 
     { kind: 'strengths', partner: second },
     { kind: 'suspense' },
     { kind: 'result' },
+    ...(withTicket ? [{ kind: 'ticket' } as const] : []),
     { kind: 'details' },
   ];
 }

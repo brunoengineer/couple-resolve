@@ -6,9 +6,10 @@ import RootLayout from '@/app/_layout';
 import DebateScreen from '@/app/debate/index';
 import NewDebateScreen from '@/app/debate/new';
 import HistoryScreen from '@/app/history';
+import RewardsScreen from '@/app/rewards';
 import HomeScreen from '@/app/index';
 import SetupScreen from '@/app/setup';
-import { useCoupleStore } from '@/features/couple/store';
+import { EMPTY_DATA, useCoupleStore } from '@/features/couple/store';
 import type { Couple } from '@/features/couple/types';
 import { useDebateStore } from '@/features/debate/store';
 import i18n from '@/i18n';
@@ -19,6 +20,7 @@ export const ROUTES = {
   index: HomeScreen,
   setup: SetupScreen,
   history: HistoryScreen,
+  rewards: RewardsScreen,
   'debate/new': NewDebateScreen,
   'debate/index': DebateScreen,
 };
@@ -27,7 +29,7 @@ export const COUPLE: Couple = { nameA: 'Ana', nameB: 'Bia', language: 'en' };
 
 /** Clears saved and in-progress data and sets English. Call in beforeEach. */
 export async function resetApp(couple: Couple | null = COUPLE) {
-  useCoupleStore.setState({ couple, history: [] });
+  useCoupleStore.setState({ ...EMPTY_DATA, couple });
   useDebateStore.setState({ debate: null });
   await i18n.changeLanguage(couple?.language ?? 'en');
 }

@@ -21,7 +21,10 @@
     "draws_zero": "{{count}} empates",
     "draws_one": "{{count}} empate",
     "draws_other": "{{count}} empates",
-    "disclaimer": "Só por diversão, não é terapia."
+    "disclaimer": "Só por diversão, não é terapia.",
+    "rewards": "Prêmios",
+    "ticketsWaiting_one": "{{count}} ticket para usar",
+    "ticketsWaiting_other": "{{count}} tickets para usar"
   },
   "setup": {
     "title": "Quem vai debater?",
@@ -92,7 +95,9 @@
     "judgedByAi": "Juiz de IA",
     "judgedByJury": "Júri do Casal",
     "rematch": "Novo debate",
-    "home": "Início"
+    "home": "Início",
+    "plusOne": "+1 vitória para {{name}}",
+    "next": "Continuar"
   },
   "safety": {
     "title": "Vamos dar uma pausa",
@@ -121,5 +126,42 @@
     "ready": "Tempo de fala: {{time}} (começa quando você tocar para falar)",
     "remaining": "Tempo restante: {{time}}",
     "up": "Acabou o tempo! Finalize e envie."
+  },
+  "progress": {
+    "label": "{{name}}: {{wins}} de {{total}} vitórias para o próximo ticket"
+  },
+  "ticket": {
+    "unlocked": "Ticket desbloqueado!",
+    "earnedBy": "{{name}} ganhou um ticket. Escolha um prêmio:",
+    "later": "Decidir depois",
+    "picked": "{{name}} vai ganhar: {{reward}}",
+    "noRewards": "Ainda não há prêmios. Adicione alguns em Prêmios e escolha um na carteira."
+  },
+  "rewards": {
+    "title": "Prêmios",
+    "wallet": "Carteira de tickets",
+    "noTickets": "Nenhum ticket ainda. Vença {{count}} debates para ganhar um!",
+    "choose": "Escolher prêmio",
+    "use": "Usar ticket",
+    "used": "Usado",
+    "pickFor": "Escolha um prêmio para o ticket de {{name}}",
+    "confirmTitle": "{{other}}, confirme por favor",
+    "confirmBody": "{{owner}} quer usar um ticket para: {{reward}}",
+    "confirm": "Sim, confirmo",
+    "catalog": "Seus prêmios",
+    "add": "Adicionar",
+    "addLabel": "Novo prêmio",
+    "addPlaceholder": "ex.: Uma massagem nos pés",
+    "addError": "Escreva um prêmio novo (sem repetir e não vazio).",
+    "remove": "Remover {{title}}",
+    "winsPerTicket": "Vitórias para ganhar um ticket",
+    "winsOption": "{{count}} vitórias",
+    "defaults": [
+      "Uma massagem de 20 minutos",
+      "Escolher o filme de hoje",
+      "Café da manhã na cama",
+      "Uma noite sem lavar a louça",
+      "Escolher o restaurante"
+    ]
   }
 }

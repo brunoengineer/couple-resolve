@@ -28,6 +28,8 @@ export interface DebateState {
   jury: Partial<Record<Partner, JuryScore>>;
   phase: DebatePhase;
   verdict?: Verdict;
+  /** Set when this debate's win earned a ticket (shown as "Ticket unlocked!" in the reveal). */
+  ticketId?: string;
 }
 
 export const MIN_ARGUMENT_CHARS = 10;

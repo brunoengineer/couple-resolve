@@ -29,11 +29,11 @@ interface DebateStore {
   clear: () => void;
 }
 
-/** Saves a finished, scored debate to the couple's history. */
-function record(debate: DebateState) {
+/** Saves a finished, scored debate to the couple's history; returns the ticket it earned, if any. */
+function record(debate: DebateState): string | undefined {
   const { couple, addDebate } = useCoupleStore.getState();
-  if (!couple || !debate.verdict || debate.phase !== 'reveal') return;
-  addDebate({
+  if (!couple || !debate.verdict || debate.phase !== 'reveal') return undefined;
+  const ticket = addDebate({
     id: debate.id,
     createdAt: new Date().toISOString(),
     topic: debate.topic,
@@ -43,6 +43,7 @@ function record(debate: DebateState) {
     arguments: { a: debate.arguments.a ?? '', b: debate.arguments.b ?? '' },
     verdict: debate.verdict,
   });
+  return ticket?.id;
 }
 
 /** The debate in progress (kept in memory only). Each action applies one machine transition. */
@@ -50,6 +51,11 @@ export const useDebateStore = create<DebateStore>()((set, get) => {
   const update = (fn: (d: DebateState) => DebateState) => {
     const current = get().debate;
     if (current) set({ debate: fn(current) });
+  };
+  /** Records the finished debate and remembers any ticket it earned. */
+  const finish = () => {
+    const ticketId = record(get().debate!);
+    if (ticketId) update((d) => ({ ...d, ticketId }));
   };
   return {
     debate: null,
@@ -59,7 +65,7 @@ export const useDebateStore = create<DebateStore>()((set, get) => {
     continueAfterHandoff: () => update(continueAfterHandoff),
     judgeSucceeded: (verdict) => {
       update((d) => judgeSucceeded(d, verdict));
-      record(get().debate!);
+      finish();
     },
     judgeFailed: () => update(judgeFailed),
     submitJury: (score) => {
@@ -67,7 +73,7 @@ export const useDebateStore = create<DebateStore>()((set, get) => {
       const d = get().debate!;
       if (isJuryComplete(d)) {
         set({ debate: judgeSucceeded(d, juryVerdict(d.jury.a!, d.jury.b!)) });
-        record(get().debate!);
+        finish();
       }
     },
     clear: () => set({ debate: null }),

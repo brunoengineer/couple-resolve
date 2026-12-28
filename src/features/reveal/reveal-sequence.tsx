@@ -7,10 +7,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Illustration } from '@/components/illustration';
+import { ProgressDots } from '@/components/progress-dots';
 import { ResultBar } from '@/components/result-bar';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Brand, Spacing } from '@/constants/theme';
+import { useCoupleStore } from '@/features/couple/store';
+import { TicketUnlocked } from '@/features/rewards/ticket-unlocked';
 import { useTheme } from '@/hooks/use-theme';
 
 import { makeRevealSteps, type RevealStep, SUSPENSE_MS } from './steps';
@@ -23,6 +26,8 @@ interface Props {
   nameB: string;
   onRematch: () => void;
   onHome: () => void;
+  /** The ticket this win earned, if any: adds the "Ticket unlocked!" step. */
+  ticketId?: string;
   /** Injected in tests to fix whose good points come first. */
   steps?: RevealStep[];
 }
@@ -31,8 +36,8 @@ interface Props {
  * The verdict reveal: good points of each partner (random order) → suspense → result → details.
  * There is no way to skip ahead to the winner.
  */
-export function RevealSequence({ verdict, nameA, nameB, onRematch, onHome, steps: injected }: Props) {
-  const [steps] = useState(() => injected ?? makeRevealSteps());
+export function RevealSequence({ verdict, nameA, nameB, onRematch, onHome, ticketId, steps: injected }: Props) {
+  const [steps] = useState(() => injected ?? makeRevealSteps(undefined, { withTicket: !!ticketId }));
   const [index, setIndex] = useState(0);
   const step = steps[index];
   const next = () => setIndex((i) => Math.min(i + 1, steps.length - 1));
@@ -45,7 +50,9 @@ export function RevealSequence({ verdict, nameA, nameB, onRematch, onHome, steps
     case 'suspense':
       return <SuspenseView onReveal={next} />;
     case 'result':
-      return <ResultView verdict={verdict} nameA={nameA} nameB={nameB} onNext={next} />;
+      return <ResultView verdict={verdict} nameA={nameA} nameB={nameB} ticketEarned={!!ticketId} onNext={next} />;
+    case 'ticket':
+      return ticketId ? <TicketUnlocked ticketId={ticketId} onDone={next} /> : null;
     case 'details':
       return (
         <DetailsView verdict={verdict} nameA={nameA} nameB={nameB} fill={fill} onRematch={onRematch} onHome={onHome} />
@@ -113,26 +120,50 @@ function ResultView({
   verdict,
   nameA,
   nameB,
+  ticketEarned,
   onNext,
 }: {
   verdict: Verdict;
   nameA: string;
   nameB: string;
+  ticketEarned: boolean;
   onNext: () => void;
 }) {
   const { t } = useTranslation();
+  const progress = useCoupleStore((s) => s.progress);
+  const winsPerTicket = useCoupleStore((s) => s.winsPerTicket);
   const headline =
     verdict.winner === 'draw'
       ? t('reveal.tie')
       : t('reveal.winner', { name: verdict.winner === 'a' ? nameA : nameB });
   const color = verdict.winner === 'draw' ? Brand.draw : partnerColor(verdict.winner);
   return (
-    <Screen center testID="reveal-result" footer={<Button label={t('reveal.details')} onPress={onNext} />}>
+    <Screen
+      center
+      testID="reveal-result"
+      footer={<Button label={ticketEarned ? t('reveal.next') : t('reveal.details')} onPress={onNext} />}>
       <Illustration name={verdict.winner === 'draw' ? 'tie' : verdict.winner === 'a' ? 'winner-a' : 'winner-b'} />
       <ThemedText type="subtitle" style={[styles.centerText, { color }]}>
         {headline}
       </ThemedText>
       <ResultBar percentA={verdict.percentA} percentB={verdict.percentB} nameA={nameA} nameB={nameB} />
+      {verdict.winner !== 'draw' ? (
+        <View style={styles.win}>
+          <ThemedText type="smallBold" style={{ color }}>
+            {t('reveal.plusOne', { name: verdict.winner === 'a' ? nameA : nameB })}
+          </ThemedText>
+          <ProgressDots
+            wins={ticketEarned ? winsPerTicket : progress[verdict.winner]}
+            total={winsPerTicket}
+            color={color}
+            label={t('progress.label', {
+              name: verdict.winner === 'a' ? nameA : nameB,
+              wins: ticketEarned ? winsPerTicket : progress[verdict.winner],
+              total: winsPerTicket,
+            })}
+          />
+        </View>
+      ) : null}
     </Screen>
   );
 }
@@ -196,6 +227,7 @@ function DetailsView({
 
 const styles = StyleSheet.create({
   centerText: { textAlign: 'center' },
+  win: { alignItems: 'center', gap: Spacing.two },
   card: { borderRadius: 14, padding: Spacing.three, borderLeftWidth: 6 },
   scores: { flexDirection: 'row', gap: Spacing.two },
   scoreCol: { flex: 1, borderRadius: 14, padding: Spacing.three, gap: Spacing.one },

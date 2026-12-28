@@ -142,6 +142,10 @@ Tests are a project premise. The project must progress without breaking what alr
   - Tests: 133 Jest tests (98% coverage), using a controllable fake recognizer (`src/test-utils/speech-mock.ts`); mutation-checked. 11 Playwright tests, including both partners speaking through the real web speech code against a fake browser engine (`installFakeSpeech` in `e2e/helpers.ts`).
   - The Android app needs a build (Expo Go can't run speech recognition). The public Supabase values are in `eas.json`, so cloud builds can reach the judge.
 
+- **Phase 4 (rewards): done.** Each win moves the winner toward a ticket (2, 3 or 5 wins; default 3); a draw counts for nobody. The reveal shows "+1 win" with progress dots, and when a ticket is earned a **"Ticket unlocked!"** step follows the result, where the winner picks a reward or decides later. The couple writes their own reward list (it starts with 5 suggestions in their language, which they can delete). The ticket wallet lists unused tickets first; using one requires **the other partner to confirm** on screen. Home shows both partners' progress dots and how many tickets are waiting.
+  - Code: `src/features/rewards/logic.ts` (pure rules), `src/app/rewards.tsx`, `src/features/rewards/ticket-unlocked.tsx`, `src/components/progress-dots.tsx`. Saved data is now version 2 with a tested upgrade from version 1, so existing couples keep their history.
+  - Tests: 169 Jest tests (98% coverage), mutation-checked (using a ticket without confirmation, a draw counting as a win). 12 Playwright tests, including earning a ticket over two debates, a page reload, and using it with the confirmation.
+
 ## Verification
 - **Unit tests (Jest):** scoring (0–100 criteria → overall score → bar percentages, draw threshold, Jury aggregation), ticket logic, debate state machine, **reveal state machine** (the winner can't be shown before the strengths and suspense steps, and the order of A/B strengths is random), judge mode selection and fallback.
 - **Edge Function tests (Deno):** provider adapters with mocked HTTP, zod rejection of bad JSON, fallback chain, rate limit. Manual check with `supabase functions serve` plus a `curl` POST.

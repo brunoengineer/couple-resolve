@@ -21,7 +21,10 @@
     "draws_zero": "{{count}} draws",
     "draws_one": "{{count}} draw",
     "draws_other": "{{count}} draws",
-    "disclaimer": "Just for fun, not therapy."
+    "disclaimer": "Just for fun, not therapy.",
+    "rewards": "Rewards",
+    "ticketsWaiting_one": "{{count}} ticket to use",
+    "ticketsWaiting_other": "{{count}} tickets to use"
   },
   "setup": {
     "title": "Who is debating?",
@@ -92,7 +95,9 @@
     "judgedByAi": "AI judge",
     "judgedByJury": "Couple Jury",
     "rematch": "New debate",
-    "home": "Home"
+    "home": "Home",
+    "plusOne": "+1 win for {{name}}",
+    "next": "Continue"
   },
   "safety": {
     "title": "Let's take a pause",
@@ -121,5 +126,42 @@
     "ready": "Speaking time: {{time}} (starts when you tap to speak)",
     "remaining": "Time left: {{time}}",
     "up": "Time's up! Wrap up and submit."
+  },
+  "progress": {
+    "label": "{{name}}: {{wins}} of {{total}} wins to the next ticket"
+  },
+  "ticket": {
+    "unlocked": "Ticket unlocked!",
+    "earnedBy": "{{name}} earned a ticket. Pick a reward:",
+    "later": "Decide later",
+    "picked": "{{name}} will get: {{reward}}",
+    "noRewards": "There are no rewards yet. Add some in Rewards, then pick one from the wallet."
+  },
+  "rewards": {
+    "title": "Rewards",
+    "wallet": "Ticket wallet",
+    "noTickets": "No tickets yet. Win {{count}} debates to earn one!",
+    "choose": "Choose a reward",
+    "use": "Use ticket",
+    "used": "Used",
+    "pickFor": "Pick a reward for {{name}}'s ticket",
+    "confirmTitle": "{{other}}, please confirm",
+    "confirmBody": "{{owner}} wants to use a ticket for: {{reward}}",
+    "confirm": "Yes, confirm",
+    "catalog": "Your rewards",
+    "add": "Add",
+    "addLabel": "New reward",
+    "addPlaceholder": "e.g. A foot massage",
+    "addError": "Write a new reward (not empty, not repeated).",
+    "remove": "Remove {{title}}",
+    "winsPerTicket": "Wins needed for a ticket",
+    "winsOption": "{{count}} wins",
+    "defaults": [
+      "A 20-minute massage",
+      "Choose the movie tonight",
+      "Breakfast in bed",
+      "A night off from the dishes",
+      "Pick the restaurant"
+    ]
   }
 }

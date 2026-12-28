@@ -35,6 +35,7 @@ export default function DebateScreen() {
         <RevealSequence
           key={debate.id}
           verdict={debate.verdict!}
+          ticketId={debate.ticketId}
           nameA={names.a}
           nameB={names.b}
           onRematch={() => {
