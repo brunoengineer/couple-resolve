@@ -66,7 +66,8 @@
     "start": "Começar",
     "timer": "Tempo de fala por vez",
     "minutes": "{{count}} min",
-    "noLimit": "Sem limite"
+    "noLimit": "Sem limite",
+    "suggest": "Sugerir um tema"
   },
   "turn": {
     "title": "{{name}}, defenda-se!",

@@ -1,6 +1,6 @@
 import type { Partner } from '@shared/types.ts';
 import { Redirect, router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -12,6 +12,7 @@ import { Brand, Spacing } from '@/constants/theme';
 import { useCoupleStore } from '@/features/couple/store';
 import { DEFAULT_TIMER_SECONDS, TIMER_OPTIONS } from '@/features/debate/machine';
 import { useDebateStore } from '@/features/debate/store';
+import { createTopicPicker, TOPICS } from '@/features/debate/topics';
 import { MAX_TOPIC_CHARS } from '@shared/schema.ts';
 
 export default function NewDebateScreen() {
@@ -21,6 +22,8 @@ export default function NewDebateScreen() {
   const [topic, setTopic] = useState('');
   const [error, setError] = useState<string>();
   const [timer, setTimer] = useState<number>(DEFAULT_TIMER_SECONDS);
+  const language = couple?.language ?? 'en';
+  const picker = useMemo(() => createTopicPicker(TOPICS[language]), [language]);
 
   if (!couple) return <Redirect href="/setup" />;
 
@@ -47,6 +50,14 @@ export default function NewDebateScreen() {
         maxLength={MAX_TOPIC_CHARS}
         error={error}
         multiline
+      />
+      <Button
+        variant="secondary"
+        label={t('newDebate.suggest')}
+        onPress={() => {
+          setTopic(picker.next());
+          setError(undefined);
+        }}
       />
       <ThemedText type="smallBold">{t('newDebate.timer')}</ThemedText>
       <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={t('newDebate.timer')}>

@@ -59,3 +59,17 @@ test.describe('A full debate (web build)', () => {
     await expect(page.getByText('0 wins', { exact: true }).first()).toBeVisible();
   });
 });
+
+test('a suggested topic can be debated (web build)', async ({ page }) => {
+  await setupCouple(page);
+  await page.getByRole('button', { name: 'Start a debate' }).click();
+  const topic = page.getByLabel('What are you disagreeing about?');
+  await page.getByRole('button', { name: 'Suggest a topic' }).click();
+  await expect(topic).not.toHaveValue('');
+  const first = await topic.inputValue();
+  await page.getByRole('button', { name: 'Suggest a topic' }).click();
+  await expect(topic).not.toHaveValue(first);
+  const chosen = await topic.inputValue();
+  await page.getByRole('button', { name: 'Ana', exact: true }).click();
+  await expect(page.getByText(chosen)).toBeVisible();
+});

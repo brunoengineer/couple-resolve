@@ -1,6 +1,8 @@
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 
 import { useCoupleStore } from '@/features/couple/store';
+import { TOPICS } from '@/features/debate/topics';
+import i18n from '@/i18n';
 import { SUSPENSE_MS } from '@/features/reveal/steps';
 import { judgeDebate, JudgeLimitError, JudgeUnavailableError } from '@/services/judge';
 import { makeVerdict, renderApp, resetApp } from '@/test-utils';
@@ -231,6 +233,39 @@ describe('Input checks', () => {
     await press('Ana');
     expect(await screen.findByText('Write the topic (at least 3 characters).')).toBeOnTheScreen();
     expect(screen).toHavePathname('/debate/new');
+  });
+
+  it('suggests a ready-made topic, a different one each time, and can debate it', async () => {
+    jest.restoreAllMocks(); // real randomness for the deck
+    await renderApp('/debate/new');
+    const field = await screen.findByLabelText('What are you disagreeing about?');
+    await press('Suggest a topic');
+    const first = field.props.value as string;
+    expect(TOPICS.en).toContain(first);
+    await press('Suggest a topic');
+    const second = screen.getByLabelText('What are you disagreeing about?').props.value as string;
+    expect(TOPICS.en).toContain(second);
+    expect(second).not.toBe(first);
+
+    await press('Ana');
+    expect(await screen.findByText(second)).toBeOnTheScreen(); // shown on the turn screen
+  });
+
+  it('suggests Portuguese topics for a Portuguese couple', async () => {
+    await resetApp({ nameA: 'Ana', nameB: 'Bia', language: 'pt-BR' });
+    await renderApp('/debate/new');
+    await press('Sugerir um tema');
+    const value = screen.getByLabelText('Sobre o que vocês discordam?').props.value as string;
+    expect(TOPICS['pt-BR']).toContain(value);
+    await i18n.changeLanguage('en');
+  });
+
+  it('clears the "write a topic" error when a suggestion is picked', async () => {
+    await renderApp('/debate/new');
+    await press('Ana');
+    expect(await screen.findByText('Write the topic (at least 3 characters).')).toBeOnTheScreen();
+    await press('Suggest a topic');
+    expect(screen.queryByText('Write the topic (at least 3 characters).')).toBeNull();
   });
 
   it('keeps the submit button disabled until the argument is long enough', async () => {
