@@ -20,7 +20,7 @@ const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).sli
 
 interface DebateStore {
   debate: DebateState | null;
-  start: (topic: string, language: Language, firstSpeaker: Partner) => void;
+  start: (topic: string, language: Language, firstSpeaker: Partner, timerSeconds?: number) => void;
   submitArgument: (text: string) => void;
   continueAfterHandoff: () => void;
   judgeSucceeded: (verdict: Verdict) => void;
@@ -53,8 +53,8 @@ export const useDebateStore = create<DebateStore>()((set, get) => {
   };
   return {
     debate: null,
-    start: (topic, language, firstSpeaker) =>
-      set({ debate: startDebate({ id: newId(), topic, language, firstSpeaker }) }),
+    start: (topic, language, firstSpeaker, timerSeconds) =>
+      set({ debate: startDebate({ id: newId(), topic, language, firstSpeaker, timerSeconds }) }),
     submitArgument: (text) => update((d) => submitArgument(d, text)),
     continueAfterHandoff: () => update(continueAfterHandoff),
     judgeSucceeded: (verdict) => {

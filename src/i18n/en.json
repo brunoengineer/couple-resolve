@@ -39,7 +39,10 @@
     "errorTopic": "Write the topic (at least 3 characters).",
     "whoFirst": "Who speaks first?",
     "coinFlip": "Flip a coin",
-    "start": "Start"
+    "start": "Start",
+    "timer": "Speaking time per turn",
+    "minutes": "{{count}} min",
+    "noLimit": "No limit"
   },
   "turn": {
     "title": "{{name}}, defend yourself!",
@@ -101,5 +104,21 @@
     "empty": "No debates yet. Start your first one!",
     "draw": "Draw",
     "winner": "{{name}} won"
+  },
+  "voice": {
+    "speak": "Tap to speak",
+    "stop": "Stop",
+    "listening": "Listening… speak now",
+    "unsupported": "Voice input isn't available in this browser. Type your argument, or open the app in Chrome.",
+    "errors": {
+      "denied": "Microphone access was denied. Allow it in your browser or phone settings, or type instead.",
+      "network": "Voice input needs an internet connection. You can keep typing.",
+      "unavailable": "Speech recognition isn't available on this device. You can keep typing.",
+      "other": "Voice input stopped. Tap to try again, or keep typing."
+    }
+  },
+  "timer": {
+    "remaining": "Time left: {{time}}",
+    "up": "Time's up! Wrap up and submit."
   }
 }

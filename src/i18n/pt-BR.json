@@ -39,7 +39,10 @@
     "errorTopic": "Escreva o tema (pelo menos 3 caracteres).",
     "whoFirst": "Quem fala primeiro?",
     "coinFlip": "Tirar cara ou coroa",
-    "start": "Começar"
+    "start": "Começar",
+    "timer": "Tempo de fala por vez",
+    "minutes": "{{count}} min",
+    "noLimit": "Sem limite"
   },
   "turn": {
     "title": "{{name}}, defenda-se!",
@@ -101,5 +104,21 @@
     "empty": "Nenhum debate ainda. Comecem o primeiro!",
     "draw": "Empate",
     "winner": "{{name}} venceu"
+  },
+  "voice": {
+    "speak": "Toque para falar",
+    "stop": "Parar",
+    "listening": "Ouvindo… pode falar",
+    "unsupported": "A entrada por voz não está disponível neste navegador. Digite seu argumento ou abra o app no Chrome.",
+    "errors": {
+      "denied": "O acesso ao microfone foi negado. Permita nas configurações do navegador ou do celular, ou digite.",
+      "network": "A voz precisa de conexão com a internet. Você pode continuar digitando.",
+      "unavailable": "O reconhecimento de voz não está disponível neste aparelho. Você pode continuar digitando.",
+      "other": "A entrada por voz parou. Toque para tentar de novo ou continue digitando."
+    }
+  },
+  "timer": {
+    "remaining": "Tempo restante: {{time}}",
+    "up": "Acabou o tempo! Finalize e envie."
   }
 }

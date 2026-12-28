@@ -71,3 +71,55 @@ export async function revealWinner(page: Page) {
   await expect(reveal).toBeEnabled({ timeout: 5000 });
   await reveal.click();
 }
+
+/**
+ * Installs a fake browser speech engine (window.webkitSpeechRecognition) before the app loads.
+ * Headless Chrome can't hear, so tests drive it with window.__speech.say(...) while the app's
+ * real web speech code (expo-speech-recognition's Web Speech API path) runs unchanged.
+ */
+export async function installFakeSpeech(page: Page) {
+  await page.addInitScript(() => {
+    type Alt = { transcript: string; confidence: number };
+    class FakeSpeechRecognition extends EventTarget {
+      lang = '';
+      continuous = false;
+      interimResults = false;
+      maxAlternatives = 1;
+      start() {
+        const w = window as any;
+        w.__speech.instance = this;
+        w.__speech.lang = this.lang;
+        w.__speech.started++;
+        setTimeout(() => this.dispatchEvent(new Event('start')), 0);
+      }
+      stop() {
+        setTimeout(() => this.dispatchEvent(new Event('end')), 0);
+      }
+      abort() {
+        this.stop();
+      }
+    }
+    const emitResult = (transcript: string, isFinal: boolean) => {
+      const alt: Alt = { transcript, confidence: 0.9 };
+      const result = Object.assign([alt], { isFinal, item: (i: number) => [alt][i] });
+      const event = Object.assign(new Event('result'), {
+        resultIndex: 0,
+        results: Object.assign([result], { item: (i: number) => [result][i] }),
+      });
+      (window as any).__speech.instance?.dispatchEvent(event);
+    };
+    (window as any).__speech = {
+      instance: null,
+      lang: '',
+      started: 0,
+      hear: (t: string) => emitResult(t, false),
+      say: (t: string) => emitResult(t, true),
+      fail: (error: string) => {
+        const inst = (window as any).__speech.instance;
+        inst?.dispatchEvent(Object.assign(new Event('error'), { error, message: error }));
+        inst?.dispatchEvent(new Event('end'));
+      },
+    };
+    (window as any).webkitSpeechRecognition = FakeSpeechRecognition;
+  });
+}

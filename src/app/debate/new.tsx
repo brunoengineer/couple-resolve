@@ -10,6 +10,7 @@ import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
 import { Brand, Spacing } from '@/constants/theme';
 import { useCoupleStore } from '@/features/couple/store';
+import { DEFAULT_TIMER_SECONDS, TIMER_OPTIONS } from '@/features/debate/machine';
 import { useDebateStore } from '@/features/debate/store';
 import { MAX_TOPIC_CHARS } from '@shared/schema.ts';
 
@@ -19,6 +20,7 @@ export default function NewDebateScreen() {
   const start = useDebateStore((s) => s.start);
   const [topic, setTopic] = useState('');
   const [error, setError] = useState<string>();
+  const [timer, setTimer] = useState<number>(DEFAULT_TIMER_SECONDS);
 
   if (!couple) return <Redirect href="/setup" />;
 
@@ -27,7 +29,7 @@ export default function NewDebateScreen() {
       setError(t('newDebate.errorTopic'));
       return;
     }
-    start(topic, couple.language, first);
+    start(topic, couple.language, first, timer);
     router.replace('/debate');
   };
 
@@ -46,6 +48,21 @@ export default function NewDebateScreen() {
         error={error}
         multiline
       />
+      <ThemedText type="smallBold">{t('newDebate.timer')}</ThemedText>
+      <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={t('newDebate.timer')}>
+        {TIMER_OPTIONS.map((seconds) => {
+          const label = seconds ? t('newDebate.minutes', { count: seconds / 60 }) : t('newDebate.noLimit');
+          return (
+            <View key={seconds} style={styles.flex}>
+              <Button
+                label={label}
+                variant={timer === seconds ? 'primary' : 'secondary'}
+                onPress={() => setTimer(seconds)}
+              />
+            </View>
+          );
+        })}
+      </View>
       <ThemedText type="smallBold">{t('newDebate.whoFirst')}</ThemedText>
       <View style={styles.row}>
         <View style={styles.flex}>

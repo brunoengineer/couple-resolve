@@ -17,6 +17,8 @@ export interface DebateState {
   id: string;
   topic: string;
   language: Language;
+  /** Speaking time per turn in seconds; 0 = no limit. */
+  timerSeconds: number;
   /** Speaking order, e.g. ['b', 'a'] when B goes first. */
   order: [Partner, Partner];
   /** Index into `order` of the partner currently speaking (turn) or being judged (jury). */
@@ -29,6 +31,8 @@ export interface DebateState {
 }
 
 export const MIN_ARGUMENT_CHARS = 10;
+export const TIMER_OPTIONS = [60, 120, 180, 0] as const;
+export const DEFAULT_TIMER_SECONDS = 120;
 
 export const other = (p: Partner): Partner => (p === 'a' ? 'b' : 'a');
 
@@ -37,12 +41,14 @@ export function startDebate(params: {
   topic: string;
   language: Language;
   firstSpeaker: Partner;
+  timerSeconds?: number;
 }): DebateState {
-  const { id, topic, language, firstSpeaker } = params;
+  const { id, topic, language, firstSpeaker, timerSeconds = DEFAULT_TIMER_SECONDS } = params;
   return {
     id,
     topic: topic.trim(),
     language,
+    timerSeconds: Math.max(0, timerSeconds),
     order: [firstSpeaker, other(firstSpeaker)],
     index: 0,
     arguments: {},

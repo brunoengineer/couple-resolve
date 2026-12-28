@@ -38,7 +38,18 @@
           "imageWidth": 220
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Couple Resolve uses the microphone so each partner can speak their argument.",
+          "speechRecognitionPermission": "Couple Resolve turns your spoken argument into text.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.tts"
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
