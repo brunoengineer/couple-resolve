@@ -170,6 +170,15 @@ Tests are a project premise. The project must progress without breaking what alr
 
 - **Topic suggestions (2026-12-28).** A "Suggest a topic" button under the topic box on the new-debate screen fills in a ready-made topic, drawn like cards from a shuffled deck (no repeats until all are used, never twice in a row). There are 311 hand-written topics per language, the same list line by line (no AI): chores, money, food, travel, family, screens, style, romance (lightly flirty), sleep and habits, entertainment, pets and the future, work, how we argue, holidays, the car, health, and silly hypotheticals. They were inspired by surveys and lists of what couples actually argue about (lights left on, the thermostat, toilet seats, dishes, chores, money, screen time, movie picks). Data: `src/features/debate/topics/{en,pt-BR}.json`.
 
+- **Funnier character art (2026-12-28).** A second ComfyUI round (17 generations, one at a time, peak 63.5 °C) produced expressive scenes. Chosen by the user:
+  - the winner with a crown and trophy, the loser with arms crossed and steaming (`winner-a/b`);
+  - a boxing "ready to fight" pose on the new-debate and turn screens (`fight`);
+  - nail-biting suspense, a reluctant handshake for a tie, and a sneaky peek for the handoff;
+  - a stern judge with a gavel, and a "cold war" back-to-back pair for the empty history;
+  - the winner lounging with the ticket while the loser gives a massage, with a coral version made by swapping the colours on the CPU (`ticket-a/b`).
+
+  All illustrations were compressed to 256-colour PNGs (5.9 MB → 0.76 MB). The Home funny lines now change every 20 s (was 4.5 s), and there are 62 per language (42 more from the user, two made gender-neutral).
+
 ## Verification
 - **Unit tests (Jest):** scoring (0–100 criteria → overall score → bar percentages, draw threshold, Jury aggregation), ticket logic, debate state machine, **reveal state machine** (the winner can't be shown before the strengths and suspense steps, and the order of A/B strengths is random), judge mode selection and fallback.
 - **Edge Function tests (Deno):** provider adapters with mocked HTTP, zod rejection of bad JSON, fallback chain, rate limit. Manual check with `supabase functions serve` plus a `curl` POST.

@@ -7,14 +7,18 @@ import { StyleSheet, View } from 'react-native';
  */
 const ILLUSTRATIONS = {
   hero: { source: require('@/assets/images/illustrations/hero.png'), ratio: 1024 / 726 },
-  handoff: { source: require('@/assets/images/illustrations/handoff.png'), ratio: 1024 / 593 },
-  judging: { source: require('@/assets/images/illustrations/judging.png'), ratio: 1024 / 797 },
+  handoff: { source: require('@/assets/images/illustrations/handoff.png'), ratio: 1024 / 642 },
+  judging: { source: require('@/assets/images/illustrations/judging.png'), ratio: 1024 / 830 },
   jury: { source: require('@/assets/images/illustrations/jury.png'), ratio: 1024 / 1151 },
-  suspense: { source: require('@/assets/images/illustrations/suspense.png'), ratio: 1024 / 768 },
-  'winner-a': { source: require('@/assets/images/illustrations/winner-a.png'), ratio: 1024 / 938 },
-  'winner-b': { source: require('@/assets/images/illustrations/winner-b.png'), ratio: 1024 / 844 },
-  tie: { source: require('@/assets/images/illustrations/tie.png'), ratio: 1024 / 620 },
-  'empty-history': { source: require('@/assets/images/illustrations/empty-history.png'), ratio: 1024 / 808 },
+  suspense: { source: require('@/assets/images/illustrations/suspense.png'), ratio: 1024 / 732 },
+  'winner-a': { source: require('@/assets/images/illustrations/winner-a.png'), ratio: 1024 / 751 },
+  'winner-b': { source: require('@/assets/images/illustrations/winner-b.png'), ratio: 1024 / 754 },
+  tie: { source: require('@/assets/images/illustrations/tie.png'), ratio: 1024 / 652 },
+  'empty-history': { source: require('@/assets/images/illustrations/empty-history.png'), ratio: 1024 / 1047 },
+  fight: { source: require('@/assets/images/illustrations/fight.png'), ratio: 1024 / 637 },
+  // The winner lounges with the ticket while the loser gives a massage (coral and blue versions).
+  'ticket-a': { source: require('@/assets/images/illustrations/ticket-a.png'), ratio: 1024 / 826 },
+  'ticket-b': { source: require('@/assets/images/illustrations/ticket-b.png'), ratio: 1024 / 826 },
 } as const;
 
 export type IllustrationName = keyof typeof ILLUSTRATIONS;

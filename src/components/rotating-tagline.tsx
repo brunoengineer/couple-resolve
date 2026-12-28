@@ -4,7 +4,8 @@ import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanim
 
 import { ThemedText } from '@/components/themed-text';
 
-export const TAGLINE_MS = 4500;
+/** Long enough to read the longer lines comfortably (was 4.5 s, too fast to read). */
+export const TAGLINE_MS = 20_000;
 
 /**
  * Cycles through funny one-liners, fading from one to the next every few seconds.

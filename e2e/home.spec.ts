@@ -13,13 +13,16 @@ test.describe('First visit and Home (web build)', () => {
     await expect(page.getByRole('button', { name: 'Start a debate' })).toBeEnabled();
   });
 
-  test('the funny line under the name changes after a few seconds', async ({ page }) => {
+  test('the funny line under the name changes after about 20 seconds', async ({ page }) => {
+    test.setTimeout(60_000);
     await setupCouple(page);
     const tagline = page.getByTestId('tagline');
     // Wait for the first line to finish fading in before reading it.
     await expect(tagline).toHaveText(/\S.{10,}/);
     const first = (await tagline.textContent())!.trim();
-    await expect(tagline).not.toHaveText(first, { timeout: 7000 });
+    await page.waitForTimeout(10_000);
+    await expect(tagline).toHaveText(first); // still readable after 10 s
+    await expect(tagline).not.toHaveText(first, { timeout: 20_000 });
     await expect(tagline).toHaveText(/\S.{10,}/);
   });
 

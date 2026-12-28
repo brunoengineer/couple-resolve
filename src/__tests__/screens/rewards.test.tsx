@@ -63,7 +63,7 @@ describe('Winning a ticket in the reveal', () => {
 
     expect(await screen.findByText('Ticket unlocked!')).toBeOnTheScreen();
     expect(screen.getByText('Ana earned a ticket. Pick a reward:')).toBeOnTheScreen();
-    expect(screen.getByTestId('illustration-winner-a')).toBeOnTheScreen();
+    expect(screen.getByTestId('illustration-ticket-a')).toBeOnTheScreen(); // Ana (coral) is the one lounging
     await press('A 20-minute massage');
     expect(await screen.findByText('Ana will get: A 20-minute massage')).toBeOnTheScreen();
     expect(store().tickets[0]).toMatchObject({ owner: 'a', rewardTitle: 'A 20-minute massage' });
@@ -76,6 +76,7 @@ describe('Winning a ticket in the reveal', () => {
     useCoupleStore.setState({ progress: { a: 0, b: 2 } });
     await playToResult('b');
     await press('Continue');
+    expect(await screen.findByTestId('illustration-ticket-b')).toBeOnTheScreen(); // Bia (blue) lounges
     await press('Decide later');
     expect(await screen.findByTestId('reveal-details')).toBeOnTheScreen();
     expect(store().tickets[0]).toMatchObject({ owner: 'b', rewardId: null });

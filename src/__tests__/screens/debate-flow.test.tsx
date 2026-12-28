@@ -20,6 +20,7 @@ const type = async (label: string, text: string) => fireEvent.changeText(await s
 async function playBothTurns(topic = 'Pizza or sushi tonight?') {
   const app = await renderApp('/');
   await press('Start a debate');
+  expect(await screen.findByTestId('illustration-fight')).toBeOnTheScreen(); // ready to fight
   await type('What are you disagreeing about?', topic);
   await press('Ana');
   expect(await screen.findByText('Ana, defend yourself!')).toBeOnTheScreen();

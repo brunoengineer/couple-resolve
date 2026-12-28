@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { Illustration } from '@/components/illustration';
 import { Screen } from '@/components/screen';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
@@ -38,6 +39,7 @@ export default function NewDebateScreen() {
 
   return (
     <Screen>
+      <Illustration name="fight" maxWidth={260} />
       <ThemedText type="subtitle">{t('newDebate.title')}</ThemedText>
       <TextField
         label={t('newDebate.topic')}

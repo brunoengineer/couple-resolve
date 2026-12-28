@@ -141,7 +141,7 @@ function SuspenseView({ nameA, nameB, onReveal }: { nameA: string; nameB: string
       center
       testID="reveal-suspense"
       footer={<Button label={t('reveal.revealButton')} disabled={!ready} onPress={onReveal} />}>
-      <Illustration name="suspense" maxWidth={360} rounded />
+      <Illustration name="suspense" maxWidth={340} />
       <ThemedText type="subtitle" style={styles.centerText}>
         {t('reveal.suspenseTitle')}
       </ThemedText>

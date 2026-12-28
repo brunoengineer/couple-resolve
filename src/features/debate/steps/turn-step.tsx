@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { Illustration } from '@/components/illustration';
 import { MicButton } from '@/components/mic-button';
 import { Screen } from '@/components/screen';
 import { TextField } from '@/components/text-field';
@@ -59,6 +60,7 @@ export function TurnStep({ debate }: { debate: DebateState }) {
           }}
         />
       }>
+      <Illustration name="fight" maxWidth={180} />
       <ThemedText type="subtitle" style={{ color }}>
         {t('turn.title', { name })}
       </ThemedText>

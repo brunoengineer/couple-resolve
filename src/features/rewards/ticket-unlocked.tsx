@@ -40,7 +40,7 @@ export function TicketUnlocked({ ticketId, onDone }: { ticketId: string; onDone:
           onPress={onDone}
         />
       }>
-      <Illustration name={ticket.owner === 'a' ? 'winner-a' : 'winner-b'} maxWidth={200} />
+      <Illustration name={ticket.owner === 'a' ? 'ticket-a' : 'ticket-b'} maxWidth={240} />
       <Animated.View entering={ZoomIn.springify().damping(10)} style={[styles.ticket, { borderColor: color }]}>
         <ThemedText type="subtitle" style={[styles.center, { color }]}>
           {t('ticket.unlocked')}

@@ -12,6 +12,9 @@ const ALL: IllustrationName[] = [
   'winner-b',
   'tie',
   'empty-history',
+  'fight',
+  'ticket-a',
+  'ticket-b',
 ];
 
 describe('Illustration', () => {

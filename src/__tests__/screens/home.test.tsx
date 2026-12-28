@@ -1,5 +1,6 @@
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 
+import { TAGLINE_MS } from '@/components/rotating-tagline';
 import { useCoupleStore } from '@/features/couple/store';
 import i18n from '@/i18n';
 import { COUPLE, makeVerdict, renderApp, resetApp } from '@/test-utils';
@@ -74,8 +75,14 @@ describe('Home funny lines', () => {
     const tagline = await screen.findByTestId('tagline');
     const first = lines.find((l) => tagline.props.children && JSON.stringify(tagline).includes(l.slice(0, 20)));
     expect(first).toBeDefined();
+    // Slow enough to read: still the same line a few seconds before the switch...
     await act(async () => {
-      jest.advanceTimersByTime(4600);
+      jest.advanceTimersByTime(TAGLINE_MS - 2000);
+    });
+    expect(JSON.stringify(screen.getByTestId('tagline'))).toContain(first!.slice(0, 20));
+    // ...and a new one after it.
+    await act(async () => {
+      jest.advanceTimersByTime(2100);
     });
     expect(JSON.stringify(screen.getByTestId('tagline'))).not.toContain(first!.slice(0, 20));
   });

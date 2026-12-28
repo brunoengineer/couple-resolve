@@ -37,11 +37,20 @@ describe('RotatingTagline', () => {
     expect(screen.getByText('Only joke')).toBeOnTheScreen();
   });
 
+  it('changes slowly enough to read (about 20 s per line)', () => {
+    expect(TAGLINE_MS).toBeGreaterThanOrEqual(18_000);
+  });
+
   it('has plenty of funny lines in both languages, including the originals', () => {
-    expect(en.home.taglines.length).toBeGreaterThanOrEqual(15);
+    expect(en.home.taglines.length).toBeGreaterThanOrEqual(60);
     expect(ptBR.home.taglines).toHaveLength(en.home.taglines.length);
     expect(en.home.taglines).toEqual(
-      expect.arrayContaining([expect.stringContaining("David's last words"), expect.stringContaining('Sara')]),
+      expect.arrayContaining([
+        expect.stringContaining("David's last words"),
+        expect.stringContaining('Sara'),
+        expect.stringContaining('7 business years'),
+        expect.stringContaining('100% afraid of your partner'),
+      ]),
     );
   });
 });
