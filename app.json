@@ -49,6 +49,13 @@
             "com.google.android.tts"
           ]
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false,
+          "microphonePermission": "Couple Resolve uses the microphone so each partner can speak their argument."
+        }
       ]
     ],
     "experiments": {

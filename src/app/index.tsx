@@ -37,7 +37,7 @@ export default function HomeScreen() {
           <View style={styles.links}>
             <Button variant="ghost" label={t('home.rewards')} onPress={() => router.push('/rewards')} />
             <Button variant="ghost" label={t('home.history')} onPress={() => router.push('/history')} />
-            <Button variant="ghost" label={t('home.editNames')} onPress={() => router.push('/setup')} />
+            <Button variant="ghost" label={t('home.settings')} onPress={() => router.push('/settings')} />
           </View>
         </>
       }>

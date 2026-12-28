@@ -10,11 +10,14 @@ export function Screen({
   children,
   footer,
   center = false,
+  overlay,
   testID,
 }: {
   children: ReactNode;
   footer?: ReactNode;
   center?: boolean;
+  /** Drawn above everything and ignoring touches (e.g. confetti). */
+  overlay?: ReactNode;
   testID?: string;
 }) {
   return (
@@ -27,6 +30,7 @@ export function Screen({
         </ScrollView>
         {footer ? <View style={styles.footer}>{footer}</View> : null}
       </SafeAreaView>
+      {overlay}
     </ThemedView>
   );
 }

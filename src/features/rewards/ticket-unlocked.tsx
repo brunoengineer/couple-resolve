@@ -1,13 +1,17 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 
 import { Button } from '@/components/button';
+import { Confetti } from '@/components/confetti';
 import { Illustration } from '@/components/illustration';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Brand, Spacing } from '@/constants/theme';
 import { useCoupleStore } from '@/features/couple/store';
 import { useNames } from '@/features/couple/use-names';
+import { buzz, playSound } from '@/features/fx';
 
 /** Reveal step after the winner: celebrates the new ticket and lets the winner pick a reward. */
 export function TicketUnlocked({ ticketId, onDone }: { ticketId: string; onDone: () => void }) {
@@ -16,6 +20,10 @@ export function TicketUnlocked({ ticketId, onDone }: { ticketId: string; onDone:
   const ticket = useCoupleStore((s) => s.tickets.find((x) => x.id === ticketId));
   const rewards = useCoupleStore((s) => s.rewards);
   const pickReward = useCoupleStore((s) => s.pickReward);
+  useEffect(() => {
+    playSound('ticket');
+    buzz('success');
+  }, []);
 
   if (!ticket) return null;
   const name = names.of(ticket.owner);
@@ -24,6 +32,7 @@ export function TicketUnlocked({ ticketId, onDone }: { ticketId: string; onDone:
   return (
     <Screen
       testID="ticket-unlocked"
+      overlay={<Confetti colors={[color, Brand.primary, Brand.draw]} />}
       footer={
         <Button
           variant={ticket.rewardId ? 'primary' : 'ghost'}
@@ -32,7 +41,7 @@ export function TicketUnlocked({ ticketId, onDone }: { ticketId: string; onDone:
         />
       }>
       <Illustration name={ticket.owner === 'a' ? 'winner-a' : 'winner-b'} maxWidth={200} />
-      <View style={[styles.ticket, { borderColor: color }]}>
+      <Animated.View entering={ZoomIn.springify().damping(10)} style={[styles.ticket, { borderColor: color }]}>
         <ThemedText type="subtitle" style={[styles.center, { color }]}>
           {t('ticket.unlocked')}
         </ThemedText>
@@ -41,7 +50,7 @@ export function TicketUnlocked({ ticketId, onDone }: { ticketId: string; onDone:
         ) : (
           <ThemedText style={styles.center}>{t('ticket.earnedBy', { name })}</ThemedText>
         )}
-      </View>
+      </Animated.View>
       {ticket.rewardId ? null : rewards.length === 0 ? (
         <ThemedText themeColor="textSecondary">{t('ticket.noRewards')}</ThemedText>
       ) : (

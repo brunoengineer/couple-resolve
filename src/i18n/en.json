@@ -24,7 +24,8 @@
     "disclaimer": "Just for fun, not therapy.",
     "rewards": "Rewards",
     "ticketsWaiting_one": "{{count}} ticket to use",
-    "ticketsWaiting_other": "{{count}} tickets to use"
+    "ticketsWaiting_other": "{{count}} tickets to use",
+    "settings": "Settings"
   },
   "setup": {
     "title": "Who is debating?",
@@ -163,5 +164,20 @@
       "A night off from the dishes",
       "Pick the restaurant"
     ]
+  },
+  "settings": {
+    "title": "Settings",
+    "sound": "Sound effects",
+    "haptics": "Vibration",
+    "editNames": "Edit names and language",
+    "privacyTitle": "Privacy",
+    "privacy": [
+      "Your names, debates, rewards and tickets are saved only on this device. There are no accounts.",
+      "When the AI judge is used, the topic and both arguments (never your names) are sent over a secure connection to our server and to the AI provider (Groq) to get a verdict. We don't store them; the provider handles them under its own privacy policy.",
+      "Voice input is turned into text by your phone's or browser's speech service (Google). In the browser this needs an internet connection.",
+      "Couple Jury mode works without the AI and sends nothing."
+    ],
+    "disclaimer": "Couple Resolve is just for fun. It is not therapy, counselling or advice.",
+    "version": "Version {{version}}"
   }
 }

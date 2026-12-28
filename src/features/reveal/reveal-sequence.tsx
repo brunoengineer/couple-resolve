@@ -4,15 +4,19 @@ import { CRITERIA } from '@shared/types.ts';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { Button } from '@/components/button';
+import { Confetti } from '@/components/confetti';
 import { Illustration } from '@/components/illustration';
 import { ProgressDots } from '@/components/progress-dots';
 import { ResultBar } from '@/components/result-bar';
 import { Screen } from '@/components/screen';
+import { SwingingBar } from '@/components/swinging-bar';
 import { ThemedText } from '@/components/themed-text';
 import { Brand, Spacing } from '@/constants/theme';
 import { useCoupleStore } from '@/features/couple/store';
+import { buzz, playSound, stopSound } from '@/features/fx';
 import { TicketUnlocked } from '@/features/rewards/ticket-unlocked';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -46,9 +50,19 @@ export function RevealSequence({ verdict, nameA, nameB, onRematch, onHome, ticke
 
   switch (step.kind) {
     case 'strengths':
-      return <StrengthsView partner={step.partner} name={name(step.partner)} verdict={verdict} fill={fill} onNext={next} />;
+      // Keyed by partner so the second screen mounts fresh: its sound plays and its cards animate in.
+      return (
+        <StrengthsView
+          key={step.partner}
+          partner={step.partner}
+          name={name(step.partner)}
+          verdict={verdict}
+          fill={fill}
+          onNext={next}
+        />
+      );
     case 'suspense':
-      return <SuspenseView onReveal={next} />;
+      return <SuspenseView nameA={nameA} nameB={nameB} onReveal={next} />;
     case 'result':
       return <ResultView verdict={verdict} nameA={nameA} nameB={nameB} ticketEarned={!!ticketId} onNext={next} />;
     case 'ticket':
@@ -76,6 +90,10 @@ function StrengthsView({
   const { t } = useTranslation();
   const theme = useTheme();
   const points = partner === 'a' ? verdict.strengthsA : verdict.strengthsB;
+  useEffect(() => {
+    playSound('pop');
+    buzz('tap');
+  }, []);
   return (
     <Screen testID={`reveal-strengths-${partner}`} footer={<Button label={t('common.next')} onPress={onNext} />}>
       <ThemedText type="subtitle" style={{ color: partnerColor(partner) }}>
@@ -85,23 +103,38 @@ function StrengthsView({
         <ThemedText themeColor="textSecondary">{t('reveal.noStrengths')}</ThemedText>
       ) : (
         points.map((p, i) => (
-          <View
+          // Good points appear one after another.
+          <Animated.View
             key={i}
+            entering={FadeInDown.delay(250 + i * 450).duration(400)}
             style={[styles.card, { backgroundColor: theme.backgroundElement, borderLeftColor: partnerColor(partner) }]}>
             <ThemedText>{fill(p)}</ThemedText>
-          </View>
+          </Animated.View>
         ))
       )}
     </Screen>
   );
 }
 
-function SuspenseView({ onReveal }: { onReveal: () => void }) {
+/** Heartbeat vibration interval during the suspense. */
+export const HEARTBEAT_MS = 700;
+
+function SuspenseView({ nameA, nameB, onReveal }: { nameA: string; nameB: string; onReveal: () => void }) {
   const { t } = useTranslation();
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const timer = setTimeout(() => setReady(true), SUSPENSE_MS);
-    return () => clearTimeout(timer);
+    playSound('suspense');
+    buzz('beat');
+    const heartbeat = setInterval(() => buzz('beat'), HEARTBEAT_MS);
+    const timer = setTimeout(() => {
+      setReady(true);
+      clearInterval(heartbeat);
+    }, SUSPENSE_MS);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(heartbeat);
+      stopSound('suspense');
+    };
   }, []);
   return (
     <Screen
@@ -112,6 +145,7 @@ function SuspenseView({ onReveal }: { onReveal: () => void }) {
       <ThemedText type="subtitle" style={styles.centerText}>
         {t('reveal.suspenseTitle')}
       </ThemedText>
+      <SwingingBar nameA={nameA} nameB={nameB} />
     </Screen>
   );
 }
@@ -137,16 +171,23 @@ function ResultView({
       ? t('reveal.tie')
       : t('reveal.winner', { name: verdict.winner === 'a' ? nameA : nameB });
   const color = verdict.winner === 'draw' ? Brand.draw : partnerColor(verdict.winner);
+  useEffect(() => {
+    playSound(verdict.winner === 'draw' ? 'tie' : 'win');
+    buzz('success');
+  }, [verdict.winner]);
   return (
     <Screen
       center
       testID="reveal-result"
+      overlay={<Confetti colors={verdict.winner === 'draw' ? [Brand.draw, Brand.partnerA, Brand.partnerB] : [color, color, Brand.primary, Brand.draw]} />}
       footer={<Button label={ticketEarned ? t('reveal.next') : t('reveal.details')} onPress={onNext} />}>
-      <Illustration name={verdict.winner === 'draw' ? 'tie' : verdict.winner === 'a' ? 'winner-a' : 'winner-b'} />
+      <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.full}>
+        <Illustration name={verdict.winner === 'draw' ? 'tie' : verdict.winner === 'a' ? 'winner-a' : 'winner-b'} />
+      </Animated.View>
       <ThemedText type="subtitle" style={[styles.centerText, { color }]}>
         {headline}
       </ThemedText>
-      <ResultBar percentA={verdict.percentA} percentB={verdict.percentB} nameA={nameA} nameB={nameB} />
+      <ResultBar animate percentA={verdict.percentA} percentB={verdict.percentB} nameA={nameA} nameB={nameB} />
       {verdict.winner !== 'draw' ? (
         <View style={styles.win}>
           <ThemedText type="smallBold" style={{ color }}>
@@ -227,6 +268,7 @@ function DetailsView({
 
 const styles = StyleSheet.create({
   centerText: { textAlign: 'center' },
+  full: { width: '100%' },
   win: { alignItems: 'center', gap: Spacing.two },
   card: { borderRadius: 14, padding: Spacing.three, borderLeftWidth: 6 },
   scores: { flexDirection: 'row', gap: Spacing.two },

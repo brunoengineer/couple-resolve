@@ -24,7 +24,8 @@
     "disclaimer": "Só por diversão, não é terapia.",
     "rewards": "Prêmios",
     "ticketsWaiting_one": "{{count}} ticket para usar",
-    "ticketsWaiting_other": "{{count}} tickets para usar"
+    "ticketsWaiting_other": "{{count}} tickets para usar",
+    "settings": "Configurações"
   },
   "setup": {
     "title": "Quem vai debater?",
@@ -163,5 +164,20 @@
       "Uma noite sem lavar a louça",
       "Escolher o restaurante"
     ]
+  },
+  "settings": {
+    "title": "Configurações",
+    "sound": "Efeitos sonoros",
+    "haptics": "Vibração",
+    "editNames": "Editar nomes e idioma",
+    "privacyTitle": "Privacidade",
+    "privacy": [
+      "Seus nomes, debates, prêmios e tickets ficam salvos só neste aparelho. Não há contas.",
+      "Quando o juiz de IA é usado, o tema e os dois argumentos (nunca os seus nomes) são enviados por uma conexão segura ao nosso servidor e ao provedor de IA (Groq) para obter o veredito. Nós não os guardamos; o provedor os trata conforme a própria política de privacidade.",
+      "A voz é transformada em texto pelo serviço de fala do seu celular ou navegador (Google). No navegador, isso precisa de internet.",
+      "O modo Júri do Casal funciona sem a IA e não envia nada."
+    ],
+    "disclaimer": "O Couple Resolve é só por diversão. Não é terapia, aconselhamento nem orientação profissional.",
+    "version": "Versão {{version}}"
   }
 }

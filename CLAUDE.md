@@ -34,3 +34,10 @@ The project must move forward without breaking what already works.
 | `npm run try-judge` | Live check of the AI judge against Groq (uses the real key) |
 | `npm run smoke:live` | Checks the **deployed** judge function: run after every `npm run functions:deploy` |
 | `npm run web` / `npm run android` | Dev server |
+
+## Gotchas
+
+- **New screen → stale route types locally.** `typedRoutes` types live in `.expo/types/router.d.ts` (git-ignored, absent in CI) and are only refreshed by the dev server. After adding a file to `src/app/`, run `npx expo start` once (a few seconds is enough), or the local typecheck rejects the new route.
+- **Animations in Jest** use Reanimated's resolver (`react-native-reanimated/jest/resolver.js`) plus `setUpTests()` in `jest/setup-after-env.js`. Elements hidden from accessibility (e.g. the decorative swinging bar) need `{ includeHiddenElements: true }` in queries.
+- **Sounds in Jest** load as `{ testUri: 'name.wav' }` (`jest/file-name-transform.js`); `playedSounds()` in `src/test-utils` lists what played, in order.
+

@@ -146,6 +146,18 @@ Tests are a project premise. The project must progress without breaking what alr
   - Code: `src/features/rewards/logic.ts` (pure rules), `src/app/rewards.tsx`, `src/features/rewards/ticket-unlocked.tsx`, `src/components/progress-dots.tsx`. Saved data is now version 2 with a tested upgrade from version 1, so existing couples keep their history.
   - Tests: 169 Jest tests (98% coverage), mutation-checked (using a ticket without confirmation, a draw counting as a win). 12 Playwright tests, including earning a ticket over two debates, a page reload, and using it with the confirmation.
 
+- **Phase 6 (polish): done.** The reveal is now a show:
+  - good points slide in one by one with a soft pop;
+  - during the suspense the split bar swings between the names while a heartbeat-and-drumroll sound plays and the phone pulses like a heartbeat;
+  - on the reveal the bar settles with a little bounce while both numbers count up from 0, the winner's picture springs in, a fanfare plays (a chime for a tie), the phone gives a success buzz, and confetti falls;
+  - "Ticket unlocked!" gets a sparkle sound, a popping ticket and confetti.
+
+  The phone's **reduce motion** setting is respected (no confetti or swinging, final numbers at once). The sounds are original, synthesized by `scripts/generate-sounds.py` into `assets/sounds/`. A **Settings** screen has sound and vibration switches (saved on the device), name editing, and a plain-language **privacy notice**. The web app is **installable** (manifest, icons, theme color in `public/`).
+  - Code: `src/features/fx/` (sound, vibration, count-up), `src/components/{confetti,swinging-bar,result-bar}.tsx`, `src/features/settings/store.ts`, `src/app/settings.tsx`.
+  - Fixed along the way (caught by tests): the second good-points screen reused the first one's component, so its cards didn't animate in and no sound played.
+  - Tests: 190 Jest tests (98% coverage). The audio and vibration mocks record exactly which sound played when, a Jest transform loads sound files by name, and a reduced-motion test is included. Mutation-checked: sounds ignoring the off switch. 15 Playwright tests, including manifest and icon checks, a full animated reveal with no browser errors, and settings surviving a reload.
+- **Release:** `npx eas-cli@latest build -p android --profile preview` (APK) / `--profile production` (Play Store bundle).
+
 ## Verification
 - **Unit tests (Jest):** scoring (0–100 criteria → overall score → bar percentages, draw threshold, Jury aggregation), ticket logic, debate state machine, **reveal state machine** (the winner can't be shown before the strengths and suspense steps, and the order of A/B strengths is random), judge mode selection and fallback.
 - **Edge Function tests (Deno):** provider adapters with mocked HTTP, zod rejection of bad JSON, fallback chain, rate limit. Manual check with `supabase functions serve` plus a `curl` POST.
