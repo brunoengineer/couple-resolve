@@ -139,17 +139,46 @@ describe('Voice problems', () => {
 });
 
 describe('Speaking timer', () => {
-  it('defaults to 2 minutes and counts down', async () => {
+  it('waits for the first tap on the microphone before counting (regression)', async () => {
     await openAnasTurn();
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent('Speaking time: 2:00 (starts when you tap to speak)');
+    await tick(10); // reading the topic, thinking: the clock must not move
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent(/^Speaking time: 2:00 /);
+
+    await press('Tap to speak');
     expect(screen.getByTestId('turn-timer')).toHaveTextContent('Time left: 2:00');
     await tick(5);
     expect(screen.getByTestId('turn-timer')).toHaveTextContent('Time left: 1:55');
   });
 
+  it('keeps counting after the microphone is stopped, so pausing gives no extra time', async () => {
+    await openAnasTurn();
+    await press('Tap to speak');
+    await tick(5);
+    await press('Stop');
+    await tick(5);
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent('Time left: 1:50');
+  });
+
+  it('does not start the clock when microphone permission is denied', async () => {
+    speech.denyPermission();
+    await openAnasTurn();
+    await press('Tap to speak');
+    await tick(5);
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent(/^Speaking time: 2:00 /);
+  });
+
+  it('does not count while typing only', async () => {
+    await openAnasTurn();
+    await fireEvent.changeText(field(), 'Typing without the microphone');
+    await tick(10);
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent(/^Speaking time: 2:00 /);
+  });
+
   it('stops the microphone and disables it when time is up', async () => {
     await openAnasTurn('1 min');
-    expect(screen.getByTestId('turn-timer')).toHaveTextContent('Time left: 1:00');
     await press('Tap to speak');
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent('Time left: 1:00');
     await speech.say('Pizza is cheaper tonight');
     await tick(60);
     expect(screen.getByRole('alert')).toHaveTextContent("Time's up! Wrap up and submit.");
@@ -166,13 +195,16 @@ describe('Speaking timer', () => {
     expect(useDebateStore.getState().debate?.timerSeconds).toBe(0);
   });
 
-  it('gives the second partner a fresh clock', async () => {
+  it('gives the second partner a fresh clock that also waits for their first tap', async () => {
     await openAnasTurn('1 min');
+    await press('Tap to speak');
+    await speech.say('Pizza is cheaper tonight');
     await tick(30);
-    await fireEvent.changeText(field(), 'Pizza is cheaper tonight');
     await press('Submit my argument');
     await press("I'm Bia, I'm ready");
     expect(await screen.findByText('Bia, defend yourself!')).toBeOnTheScreen();
-    expect(screen.getByTestId('turn-timer')).toHaveTextContent('Time left: 1:00');
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent(/^Speaking time: 1:00 /);
+    await tick(5);
+    expect(screen.getByTestId('turn-timer')).toHaveTextContent(/^Speaking time: 1:00 /);
   });
 });

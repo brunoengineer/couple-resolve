@@ -22,9 +22,12 @@ function recognitionAvailable(): boolean {
 export function useSpeechToText({
   language,
   onTextChange,
+  onListeningStart,
 }: {
   language: Language;
   onTextChange: (text: string) => void;
+  /** Called each time the recognizer has actually started listening (permission granted). */
+  onListeningStart?: () => void;
 }) {
   const [available] = useState(recognitionAvailable);
   const [listening, setListening] = useState(false);
@@ -34,7 +37,9 @@ export function useSpeechToText({
   const active = useRef(false);
 
   useSpeechRecognitionEvent('start', () => {
-    if (active.current) setListening(true);
+    if (!active.current) return;
+    setListening(true);
+    onListeningStart?.();
   });
   useSpeechRecognitionEvent('end', () => {
     active.current = false;

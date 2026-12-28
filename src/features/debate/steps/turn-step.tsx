@@ -23,6 +23,8 @@ export function TurnStep({ debate }: { debate: DebateState }) {
   const names = useNames();
   const submit = useDebateStore((s) => s.submitArgument);
   const [text, setText] = useState('');
+  /** The speaking clock starts the first time this partner actually starts speaking. */
+  const [clockStarted, setClockStarted] = useState(false);
   const partner = currentPartner(debate);
   const name = names.of(partner);
   const color = partner === 'a' ? Brand.partnerA : Brand.partnerB;
@@ -31,9 +33,10 @@ export function TurnStep({ debate }: { debate: DebateState }) {
   const voice = useSpeechToText({
     language: debate.language,
     onTextChange: (spoken) => setText(spoken.slice(0, MAX_ARGUMENT_CHARS)),
+    onListeningStart: () => setClockStarted(true),
   });
-  // The speaking clock runs for the whole turn; when it ends the microphone stops.
-  const { remaining, expired } = useCountdown(debate.timerSeconds, true);
+  // Once started, the clock keeps running (stopping the mic doesn't pause it); at 0 the mic stops.
+  const { remaining, expired } = useCountdown(debate.timerSeconds, clockStarted);
   const { listening, stop } = voice;
 
   useEffect(() => {
@@ -72,7 +75,11 @@ export function TurnStep({ debate }: { debate: DebateState }) {
           accessibilityRole={expired ? 'alert' : undefined}
           style={[styles.timer, expired && { color: Brand.primary }]}
           testID="turn-timer">
-          {expired ? t('timer.up') : t('timer.remaining', { time: formatSeconds(remaining) })}
+          {expired
+            ? t('timer.up')
+            : clockStarted
+              ? t('timer.remaining', { time: formatSeconds(remaining) })
+              : t('timer.ready', { time: formatSeconds(remaining) })}
         </ThemedText>
       ) : null}
 

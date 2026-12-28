@@ -118,6 +118,7 @@
     }
   },
   "timer": {
+    "ready": "Tempo de fala: {{time}} (começa quando você tocar para falar)",
     "remaining": "Tempo restante: {{time}}",
     "up": "Acabou o tempo! Finalize e envie."
   }

@@ -12,9 +12,17 @@ test.describe('Voice input on the web build', () => {
     await page.getByLabel('What are you disagreeing about?').fill('Pizza or sushi tonight?');
     await page.getByRole('button', { name: 'Ana', exact: true }).click();
 
-    // Ana speaks.
+    // The speaking clock waits for the first tap on the microphone.
+    const timer = page.getByTestId('turn-timer');
+    await expect(timer).toHaveText('Speaking time: 2:00 (starts when you tap to speak)');
+    await page.waitForTimeout(1500);
+    await expect(timer).toHaveText('Speaking time: 2:00 (starts when you tap to speak)');
+
+    // Ana speaks, and the clock starts.
     await page.getByRole('button', { name: 'Tap to speak' }).click();
     await expect(page.getByText('Listening… speak now')).toBeVisible();
+    await expect(timer).toHaveText(/^Time left: (2:00|1:5\d)$/);
+    await expect(timer).toHaveText(/^Time left: 1:5\d$/, { timeout: 3000 });
     expect(await page.evaluate(() => (window as any).__speech.lang)).toBe('en-US');
     await page.evaluate(() => (window as any).__speech.hear('pizza is'));
     await expect(page.getByLabel("Ana's argument")).toHaveValue('pizza is');

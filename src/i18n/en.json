@@ -118,6 +118,7 @@
     }
   },
   "timer": {
+    "ready": "Speaking time: {{time}} (starts when you tap to speak)",
     "remaining": "Time left: {{time}}",
     "up": "Time's up! Wrap up and submit."
   }
