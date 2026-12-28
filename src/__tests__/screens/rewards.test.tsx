@@ -209,3 +209,37 @@ describe('Home and setup', () => {
     expect(store().rewards.map((r) => r.title)).toEqual(['A 20-minute massage', 'Choose the movie tonight']);
   });
 });
+
+describe('One win per ticket', () => {
+  beforeEach(async () => {
+    await resetApp();
+    store().seedRewards(['A 20-minute massage']);
+  });
+
+  it('can be chosen, and the texts use the singular', async () => {
+    await renderApp('/rewards');
+    await press('1 win');
+    expect(store().winsPerTicket).toBe(1);
+    expect(screen.getByLabelText('Ana: 0 of 1 wins to the next ticket')).toBeOnTheScreen();
+    expect(screen.getByText('No tickets yet. Win 1 debate to earn one!')).toBeOnTheScreen();
+  });
+
+  it('earns a ticket on every single win', async () => {
+    store().setWinsPerTicket(1);
+    const record = (id: string, winner: 'a' | 'b') => ({
+      id,
+      createdAt: '2026-12-28T10:00:00.000Z',
+      topic: 't',
+      language: 'en' as const,
+      nameA: 'Ana',
+      nameB: 'Bia',
+      arguments: { a: 'x', b: 'y' },
+      verdict: makeVerdict({ winner }),
+    });
+    expect(store().addDebate(record('d1', 'a'))?.owner).toBe('a');
+    expect(store().addDebate(record('d2', 'b'))?.owner).toBe('b');
+    expect(store().addDebate(record('d3', 'a'))?.owner).toBe('a');
+    expect(store().tickets).toHaveLength(3);
+    expect(store().progress).toEqual({ a: 0, b: 0 });
+  });
+});

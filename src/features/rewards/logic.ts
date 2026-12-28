@@ -20,7 +20,7 @@ export interface Ticket {
 /** Wins collected toward the next ticket. */
 export type Progress = Record<Partner, number>;
 
-export const WINS_PER_TICKET_OPTIONS = [2, 3, 5] as const;
+export const WINS_PER_TICKET_OPTIONS = [1, 2, 3, 5] as const;
 export const DEFAULT_WINS_PER_TICKET = 3;
 export const MAX_REWARD_TITLE = 60;
 

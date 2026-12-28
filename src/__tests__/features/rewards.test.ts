@@ -172,3 +172,9 @@ describe('reveal steps with a ticket', () => {
     ]);
   });
 });
+
+describe('applyWin with one win per ticket', () => {
+  it('earns a ticket immediately and keeps progress at 0', () => {
+    expect(applyWin({ a: 0, b: 0 }, 'b', 1)).toEqual({ progress: { a: 0, b: 0 }, earned: 'b' });
+  });
+});

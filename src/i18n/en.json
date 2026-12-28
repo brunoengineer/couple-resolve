@@ -205,7 +205,6 @@
   "rewards": {
     "title": "Rewards",
     "wallet": "Ticket wallet",
-    "noTickets": "No tickets yet. Win {{count}} debates to earn one!",
     "choose": "Choose a reward",
     "use": "Use ticket",
     "used": "Used",
@@ -220,14 +219,17 @@
     "addError": "Write a new reward (not empty, not repeated).",
     "remove": "Remove {{title}}",
     "winsPerTicket": "Wins needed for a ticket",
-    "winsOption": "{{count}} wins",
     "defaults": [
       "A 20-minute massage",
       "Choose the movie tonight",
       "Breakfast in bed",
       "A night off from the dishes",
       "Pick the restaurant"
-    ]
+    ],
+    "winsOption_one": "{{count}} win",
+    "winsOption_other": "{{count}} wins",
+    "noTickets_one": "No tickets yet. Win {{count}} debate to earn one!",
+    "noTickets_other": "No tickets yet. Win {{count}} debates to earn one!"
   },
   "settings": {
     "title": "Settings",

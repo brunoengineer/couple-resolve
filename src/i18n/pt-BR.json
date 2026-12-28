@@ -205,7 +205,6 @@
   "rewards": {
     "title": "Prêmios",
     "wallet": "Carteira de tickets",
-    "noTickets": "Nenhum ticket ainda. Vença {{count}} debates para ganhar um!",
     "choose": "Escolher prêmio",
     "use": "Usar ticket",
     "used": "Usado",
@@ -220,14 +219,17 @@
     "addError": "Escreva um prêmio novo (sem repetir e não vazio).",
     "remove": "Remover {{title}}",
     "winsPerTicket": "Vitórias para ganhar um ticket",
-    "winsOption": "{{count}} vitórias",
     "defaults": [
       "Uma massagem de 20 minutos",
       "Escolher o filme de hoje",
       "Café da manhã na cama",
       "Uma noite sem lavar a louça",
       "Escolher o restaurante"
-    ]
+    ],
+    "winsOption_one": "{{count}} vitória",
+    "winsOption_other": "{{count}} vitórias",
+    "noTickets_one": "Nenhum ticket ainda. Vença {{count}} debate para ganhar um!",
+    "noTickets_other": "Nenhum ticket ainda. Vença {{count}} debates para ganhar um!"
   },
   "settings": {
     "title": "Configurações",
