@@ -78,3 +78,45 @@ test.describe('AI judges (web build)', () => {
     expect(body.panel).toBe(true);
   });
 });
+
+test('with their own (paid) Claude key, the browser judges directly through Anthropic', async ({ page }) => {
+  const cors = { 'Access-Control-Allow-Origin': '*' };
+  let serverCalls = 0;
+  await page.route('**/functions/v1/judge', (route) => {
+    serverCalls++;
+    return route.fulfill({ status: 500, body: '{}' });
+  });
+  await page.route('https://api.anthropic.com/v1/models', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{"data":[]}' }),
+  );
+  let headers: Record<string, string> = {};
+  await page.route('https://api.anthropic.com/v1/messages', async (route) => {
+    headers = route.request().headers();
+    const user: string = route.request().postDataJSON().messages[0].content;
+    const aFirst = user.indexOf('Pizza:') < user.indexOf('Sushi');
+    const r = (n: number) => ({ logic: n, evidence: n, relevance: n, fairness: n, respect: n });
+    const text = JSON.stringify({
+      scores: { '1': r(aFirst ? 88 : 64), '2': r(aFirst ? 64 : 88) },
+      strengths: { '1': ['one'], '2': ['two'] },
+      tips: { '1': '', '2': '' },
+      summary: '{{A}} gave clearer reasons.',
+      safetyFlag: false,
+    });
+    await route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ content: [{ type: 'text', text }] }) });
+  });
+
+  await setupCouple(page);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Claude (paid)' }).click();
+  await page.getByLabel('API key').fill('sk-ant-my-key');
+  await page.getByRole('button', { name: 'Save and test' }).click();
+  await expect(page.getByText('Using your own Claude key.')).toBeVisible();
+  await page.getByRole('button', { name: 'Back' }).click();
+
+  await playBothTurns(page);
+  await revealWinner(page);
+  await expect(page.getByText('Ana wins!')).toBeVisible();
+  expect(headers['x-api-key']).toBe('sk-ant-my-key');
+  expect(headers['anthropic-dangerous-direct-browser-access']).toBe('true');
+  expect(serverCalls).toBe(0);
+});

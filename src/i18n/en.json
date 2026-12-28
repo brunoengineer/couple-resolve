@@ -176,7 +176,7 @@
       "Your names, debates, rewards and tickets are saved only on this device. There are no accounts.",
       "When the AI judge is used, the topic and both arguments (never your names) are sent over a secure connection to our server and to the AI provider (Groq) to get a verdict. We don't store them; the provider handles them under its own privacy policy.",
       "Voice input is turned into text by your phone's or browser's speech service (Google). In the browser this needs an internet connection.",
-      "With your own AI key, the topic and arguments go straight from this device to that provider (Groq or Google).",
+      "With your own AI key, the topic and arguments go straight from this device to that provider (Groq, Google, OpenAI or Anthropic).",
       "Couple Jury mode works without the AI and sends nothing."
     ],
     "disclaimer": "Couple Resolve is just for fun. It is not therapy, counselling or advice.",
@@ -185,13 +185,20 @@
     "panel": "Panel mode: ask two AI judges and average their scores",
     "panelNote": "Fairer, but uses twice the free daily quota.",
     "byokTitle": "Your own AI key (optional)",
-    "byokIntro": "Use your own free key so your debates never depend on the shared daily limit. Get one at console.groq.com/keys (Groq) or aistudio.google.com/apikey (Gemini).",
+    "byokIntro": "Use your own key so your debates never depend on the shared daily limit. Groq and Gemini have free keys; OpenAI and Claude are paid (a verdict costs a fraction of a cent).",
     "byokKey": "API key",
     "byokSave": "Save and test",
     "byokRemove": "Remove my key",
     "byokTesting": "Testing…",
     "byokActive": "Using your own {{provider}} key.",
     "byokInvalid": "That key didn't work. Check it and try again.",
-    "byokWeb": "In the browser the key is saved in this browser only. On the phone app it goes to the secure keystore."
+    "byokWeb": "In the browser the key is saved in this browser only. On the phone app it goes to the secure keystore.",
+    "byokPaidLabel": "{{provider}} (paid)",
+    "byokWhere": {
+      "groq": "Free key: console.groq.com/keys",
+      "gemini": "Free key: aistudio.google.com/apikey",
+      "openai": "Paid key: platform.openai.com/api-keys (you are billed by OpenAI).",
+      "anthropic": "Paid key: console.anthropic.com/settings/keys (you are billed by Anthropic)."
+    }
   }
 }

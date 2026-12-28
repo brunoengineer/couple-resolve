@@ -56,5 +56,5 @@ const styles = StyleSheet.create({
   ghost: { paddingVertical: Spacing.two },
   pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
   disabled: { opacity: 0.45 },
-  label: { fontWeight: 700, fontSize: 17 },
+  label: { fontWeight: 700, fontSize: 17, textAlign: 'center' },
 });

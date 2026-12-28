@@ -77,6 +77,36 @@ describe('byokProvider and validateKey', () => {
   it('builds the right provider for a user’s own key', () => {
     expect(byokProvider('groq', 'k').id).toBe('groq');
     expect(byokProvider('gemini', 'k').id).toBe('gemini');
+    expect(byokProvider('openai', 'k').id).toBe('openai');
+    expect(byokProvider('anthropic', 'k').id).toBe('anthropic');
+  });
+
+  it('adds Anthropic’s browser opt-in header only for a user’s own key (called from the app)', async () => {
+    const own = okJson({ content: [{ type: 'text', text: '{}' }] });
+    await byokProvider('anthropic', 'sk-ant-user', own as unknown as typeof fetch).complete([]);
+    expect(sent(own).headers).toMatchObject({
+      'x-api-key': 'sk-ant-user',
+      'anthropic-dangerous-direct-browser-access': 'true',
+    });
+
+    const server = okJson({ content: [{ type: 'text', text: '{}' }] });
+    await anthropicProvider('sk-ant-server', 'm', server as unknown as typeof fetch).complete([]);
+    expect(sent(server).headers).not.toHaveProperty('anthropic-dangerous-direct-browser-access');
+  });
+
+  it('checks an OpenAI key with a bearer token, and a Claude key with Anthropic’s headers', async () => {
+    const fetchMock = jest.fn(async (_url: string, _init?: RequestInit) => Response.json({ data: [] }));
+    await validateKey('openai', 'sk-openai', fetchMock as unknown as typeof fetch);
+    await validateKey('anthropic', 'sk-ant', fetchMock as unknown as typeof fetch);
+    const [[openaiUrl, openaiInit], [claudeUrl, claudeInit]] = fetchMock.mock.calls as Call[];
+    expect(openaiUrl).toBe('https://api.openai.com/v1/models');
+    expect((openaiInit.headers as Record<string, string>).Authorization).toBe('Bearer sk-openai');
+    expect(claudeUrl).toBe('https://api.anthropic.com/v1/models');
+    expect(claudeInit.headers).toMatchObject({
+      'x-api-key': 'sk-ant',
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true',
+    });
   });
 
   it('accepts a key when the provider lists its models', async () => {

@@ -65,6 +65,28 @@ describe('judgeDebate order', () => {
     expect(mockHosted).not.toHaveBeenCalled();
   });
 
+  it('judges with the user’s own Claude key through the Messages API', async () => {
+    const fetchMock = jest.fn(async (_url: string, init?: RequestInit) => {
+      const user = JSON.parse(init!.body as string).messages[0].content as string;
+      const bFirst = user.indexOf('ARG-B') < user.indexOf('ARG-A');
+      const text = JSON.stringify({
+        scores: { '1': rubric(bFirst ? 70 : 90), '2': rubric(bFirst ? 90 : 70) },
+        strengths: { '1': ['x'], '2': ['y'] },
+        tips: { '1': '', '2': '' },
+        summary: 's',
+        safetyFlag: false,
+      });
+      return Response.json({ content: [{ type: 'text', text }] });
+    });
+    global.fetch = fetchMock as unknown as typeof fetch;
+    useSettingsStore.setState({ byokProvider: 'anthropic' });
+    await setByokKey('sk-ant-user');
+
+    await expect(judgeDebate(input)).resolves.toMatchObject({ mode: 'byok', provider: 'anthropic', winner: 'a' });
+    expect(fetchMock.mock.calls[0][0]).toBe('https://api.anthropic.com/v1/messages');
+    expect(mockHosted).not.toHaveBeenCalled();
+  });
+
   it('falls back to the hosted judge when the own key fails', async () => {
     global.fetch = jest.fn(async () => new Response('quota', { status: 429 })) as unknown as typeof fetch;
     useSettingsStore.setState({ byokProvider: 'gemini' });

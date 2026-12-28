@@ -86,6 +86,27 @@ describe('AI judge settings', () => {
     await expect(getByokKey()).resolves.toBe('test-gemini-key');
   });
 
+  it('offers paid OpenAI and Claude keys, clearly labelled, with where to get each key', async () => {
+    await renderApp('/settings');
+    expect(await screen.findByTestId('byok-where')).toHaveTextContent('Free key: console.groq.com/keys');
+    await press('OpenAI (paid)');
+    expect(screen.getByTestId('byok-where')).toHaveTextContent(/platform\.openai\.com.*billed by OpenAI/);
+    await press('Claude (paid)');
+    expect(screen.getByTestId('byok-where')).toHaveTextContent(/console\.anthropic\.com.*billed by Anthropic/);
+  });
+
+  it('saves a working Claude key', async () => {
+    const fetchMock = jest.fn(async () => Response.json({ data: [] }));
+    global.fetch = fetchMock as unknown as typeof fetch;
+    await renderApp('/settings');
+    await press('Claude (paid)');
+    await fireEvent.changeText(await screen.findByLabelText('API key'), 'sk-ant-test');
+    await press('Save and test');
+    expect(await screen.findByTestId('byok-active')).toHaveTextContent('Using your own Claude key.');
+    expect((fetchMock.mock.calls[0] as unknown as [string])[0]).toBe('https://api.anthropic.com/v1/models');
+    expect(useSettingsStore.getState().byokProvider).toBe('anthropic');
+  });
+
   it('refuses a key that does not work, and saves nothing', async () => {
     global.fetch = jest.fn(async () => new Response('', { status: 401 })) as unknown as typeof fetch;
     await renderApp('/settings');

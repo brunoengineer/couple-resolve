@@ -1,4 +1,4 @@
-import { type ByokProviderId, validateKey } from '@shared/providers.ts';
+import { type ByokProviderId, PAID_PROVIDERS, validateKey } from '@shared/providers.ts';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, Switch, View } from 'react-native';
@@ -15,8 +15,11 @@ import { useSettingsStore } from './store';
 const PROVIDERS: { id: ByokProviderId; label: string }[] = [
   { id: 'groq', label: 'Groq' },
   { id: 'gemini', label: 'Gemini' },
+  { id: 'openai', label: 'OpenAI' },
+  { id: 'anthropic', label: 'Claude' },
 ];
 const label = (id: ByokProviderId) => PROVIDERS.find((p) => p.id === id)!.label;
+const isPaid = (id: ByokProviderId) => PAID_PROVIDERS.includes(id);
 
 /** Settings → AI judge: panel mode and "bring your own key". */
 export function JudgeSettings() {
@@ -80,7 +83,10 @@ export function JudgeSettings() {
       </View>
 
       <ThemedText type="smallBold">{t('settings.byokTitle')}</ThemedText>
-      <View style={[styles.card, { backgroundColor: theme.backgroundElement }]} testID="byok">
+      {/* Plain background with a border: grey buttons and the key field stay visible inside it. */}
+      <View
+        style={[styles.card, styles.outlined, { backgroundColor: theme.background, borderColor: theme.backgroundSelected }]}
+        testID="byok">
         {active ? (
           <>
             <ThemedText style={{ color: Brand.primary }} testID="byok-active">
@@ -91,17 +97,20 @@ export function JudgeSettings() {
         ) : (
           <>
             <ThemedText type="small">{t('settings.byokIntro')}</ThemedText>
-            <View style={styles.row}>
+            <View style={styles.grid}>
               {PROVIDERS.map((p) => (
-                <View key={p.id} style={styles.flex}>
+                <View key={p.id} style={styles.cell}>
                   <Button
-                    label={p.label}
+                    label={isPaid(p.id) ? t('settings.byokPaidLabel', { provider: p.label }) : p.label}
                     variant={choice === p.id ? 'primary' : 'secondary'}
                     onPress={() => setChoice(p.id)}
                   />
                 </View>
               ))}
             </View>
+            <ThemedText type="small" themeColor="textSecondary" testID="byok-where">
+              {t(`settings.byokWhere.${choice}`)}
+            </ThemedText>
             <TextField
               label={t('settings.byokKey')}
               value={key}
@@ -132,6 +141,9 @@ export function JudgeSettings() {
 const styles = StyleSheet.create({
   wrap: { gap: Spacing.three },
   card: { borderRadius: 16, padding: Spacing.three, gap: Spacing.three },
+  outlined: { borderWidth: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  cell: { flexBasis: '47%', flexGrow: 1 },
   flex: { flex: 1 },
 });

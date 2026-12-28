@@ -114,7 +114,7 @@ couple-resolve/
 4. **Rewards:** counters, reward catalog, ticket wallet, redemption.
 5. **More judges:** Gemini fallback, BYOK, optional Claude and OpenAI, panel mode, per-device rate limit.
 6. **Polish and release:** **full suspense experience** (swinging bar, heartbeat or drumroll sound, haptics, count-up numbers, confetti, tie animation, ticket-unlocked celebration), PWA manifest and icons, safety flow, privacy notice. `eas build -p android --profile preview` produces the APK. Then the AAB goes to Play internal testing.
-7. **Later:** accounts and two linked phones (Supabase Auth, pairing code, Realtime), iOS, rebuttals, stats, an experimental on-device LLM.
+7. ~~**Later:** accounts and two linked phones, iOS, rebuttals, stats.~~ **Dropped (decided 2026-12-28):** the single shared phone is the intended experience, and iPhone users use the installable web version instead of a native iOS app.
 
 ## Testing strategy (applies to every phase)
 Tests are a project premise. The project must progress without breaking what already works.
@@ -159,7 +159,7 @@ Tests are a project premise. The project must progress without breaking what alr
 - **Phase 5 (more judges): done.**
   - **Fallback chain on the server:** Groq (free), then **Gemini** (free, through its OpenAI-compatible endpoint), then optional paid **Claude** (Messages API) or **OpenAI**, each only if its key is set. The order can be changed with `JUDGE_PROVIDERS`, and models with `*_MODEL`.
   - **Daily limits** protect the free quotas: 30 judgments per phone and 800 in total per UTC day by default. They're counted atomically in Postgres (`supabase/migrations/…_judge_usage.sql`, which only the Edge Function's service role can call). If the counter fails, judging still works. Over the limit, the app explains it in Couple Jury mode and suggests an own key.
-  - **Bring your own key:** in Settings, Groq or Gemini; the key is checked by listing models, which uses no quota. It's stored in the phone's secure keystore (or this browser's storage on the web), and the phone then judges directly, falling back to the hosted judge if the key fails.
+  - **Bring your own key:** in Settings, Groq or Gemini (free keys) or OpenAI or Claude (paid, clearly labelled, with where to get each key; Claude is called with Anthropic's browser opt-in header); the key is checked by listing models, which uses no quota. It's stored in the phone's secure keystore (or this browser's storage on the web), and the phone then judges directly, falling back to the hosted judge if the key fails.
   - **Panel mode** (opt-in): two different judges, scores averaged per criterion, good points merged, either judge's safety flag is enough; it counts as 2 against the limit.
   - The app sends a random anonymous device id (`x-device-id`).
   - Tests: 245 Jest tests (98% coverage), covering each adapter's exact request, the fallback order, panel averaging, limiter mapping, fail-open, 429 handling, key storage on phone and web, the Settings form, and a mutation check on ignoring the limit. 18 Playwright tests, including judging with an own Groq key straight from the browser (the shared server is never called), the daily-limit message, and the device id and panel sent to the server.

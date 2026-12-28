@@ -8,8 +8,10 @@ export interface JudgeProvider {
 }
 
 export type ProviderId = 'groq' | 'gemini' | 'anthropic' | 'openai';
-/** Free providers a user can bring their own key for. */
-export type ByokProviderId = 'groq' | 'gemini';
+/** Providers a user can bring their own key for (Groq and Gemini have free tiers; OpenAI and Claude are paid). */
+export type ByokProviderId = 'groq' | 'gemini' | 'openai' | 'anthropic';
+export const BYOK_PROVIDERS: ByokProviderId[] = ['groq', 'gemini', 'openai', 'anthropic'];
+export const PAID_PROVIDERS: ByokProviderId[] = ['openai', 'anthropic'];
 
 export class ProviderError extends Error {
   readonly providerId: string;
@@ -110,11 +112,24 @@ export function openaiProvider(apiKey: string, model = DEFAULT_MODELS.openai, fe
   });
 }
 
-/** Anthropic Claude (paid) through the Messages API. */
+/** Headers for Anthropic's API. Calls from a browser must opt in with an extra header. */
+function anthropicHeaders(apiKey: string, browser: boolean): Record<string, string> {
+  return {
+    'x-api-key': apiKey,
+    'anthropic-version': '2023-06-01',
+    ...(browser ? { 'anthropic-dangerous-direct-browser-access': 'true' } : {}),
+  };
+}
+
+/**
+ * Anthropic Claude (paid) through the Messages API.
+ * `browser`: true when called straight from the app with the user's own key.
+ */
 export function anthropicProvider(
   apiKey: string,
   model = DEFAULT_MODELS.anthropic,
   fetchImpl?: typeof fetch,
+  { browser = false }: { browser?: boolean } = {},
 ): JudgeProvider {
   const doFetch = fetchImpl ?? fetch;
   return {
@@ -124,11 +139,7 @@ export function anthropicProvider(
       const system = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
       const res = await doFetch(`${BASE_URLS.anthropic}/messages`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-        },
+        headers: { 'Content-Type': 'application/json', ...anthropicHeaders(apiKey, browser) },
         body: JSON.stringify({
           model,
           max_tokens: 2048,
@@ -150,8 +161,18 @@ export function anthropicProvider(
   };
 }
 
+/** The judge used with a user's own key, called straight from the app. */
 export function byokProvider(id: ByokProviderId, apiKey: string, fetchImpl?: typeof fetch): JudgeProvider {
-  return id === 'groq' ? groqProvider(apiKey, undefined, fetchImpl) : geminiProvider(apiKey, undefined, fetchImpl);
+  switch (id) {
+    case 'groq':
+      return groqProvider(apiKey, undefined, fetchImpl);
+    case 'gemini':
+      return geminiProvider(apiKey, undefined, fetchImpl);
+    case 'openai':
+      return openaiProvider(apiKey, undefined, fetchImpl);
+    case 'anthropic':
+      return anthropicProvider(apiKey, undefined, fetchImpl, { browser: true });
+  }
 }
 
 /**
@@ -161,7 +182,7 @@ export function byokProvider(id: ByokProviderId, apiKey: string, fetchImpl?: typ
 export async function validateKey(id: ByokProviderId, apiKey: string, fetchImpl?: typeof fetch): Promise<boolean> {
   try {
     const res = await (fetchImpl ?? fetch)(`${BASE_URLS[id]}/models`, {
-      headers: { Authorization: `Bearer ${apiKey}` },
+      headers: id === 'anthropic' ? anthropicHeaders(apiKey, true) : { Authorization: `Bearer ${apiKey}` },
       signal: AbortSignal.timeout(10_000),
     });
     return res.ok;
