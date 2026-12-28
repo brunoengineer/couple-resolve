@@ -8,6 +8,7 @@ import {
   continueAfterHandoff,
   type DebateState,
   isJuryComplete,
+  type JudgeErrorKind,
   type JuryScore,
   judgeFailed,
   judgeSucceeded,
@@ -24,7 +25,7 @@ interface DebateStore {
   submitArgument: (text: string) => void;
   continueAfterHandoff: () => void;
   judgeSucceeded: (verdict: Verdict) => void;
-  judgeFailed: () => void;
+  judgeFailed: (reason?: JudgeErrorKind) => void;
   submitJury: (score: JuryScore) => void;
   clear: () => void;
 }
@@ -67,7 +68,7 @@ export const useDebateStore = create<DebateStore>()((set, get) => {
       update((d) => judgeSucceeded(d, verdict));
       finish();
     },
-    judgeFailed: () => update(judgeFailed),
+    judgeFailed: (reason) => update((d) => judgeFailed(d, reason)),
     submitJury: (score) => {
       update((d) => submitJury(d, score));
       const d = get().debate!;

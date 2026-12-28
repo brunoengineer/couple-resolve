@@ -9,10 +9,7 @@ import { useSettingsStore } from '@/features/settings/store';
 import { judgeDebate } from '@/services/judge';
 import { clearEffects, makeVerdict, playedSounds, renderApp, resetApp } from '@/test-utils';
 
-jest.mock('@/services/judge', () => {
-  class JudgeUnavailableError extends Error {}
-  return { JudgeUnavailableError, judgeDebate: jest.fn() };
-});
+jest.mock('@/services/judge', () => require('@/test-utils/judge-mock'));
 const mockJudge = judgeDebate as jest.MockedFunction<typeof judgeDebate>;
 
 const press = async (name: string | RegExp) => fireEvent.press(await screen.findByRole('button', { name }));

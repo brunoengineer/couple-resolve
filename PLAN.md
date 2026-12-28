@@ -156,6 +156,14 @@ Tests are a project premise. The project must progress without breaking what alr
   - Code: `src/features/fx/` (sound, vibration, count-up), `src/components/{confetti,swinging-bar,result-bar}.tsx`, `src/features/settings/store.ts`, `src/app/settings.tsx`.
   - Fixed along the way (caught by tests): the second good-points screen reused the first one's component, so its cards didn't animate in and no sound played.
   - Tests: 190 Jest tests (98% coverage). The audio and vibration mocks record exactly which sound played when, a Jest transform loads sound files by name, and a reduced-motion test is included. Mutation-checked: sounds ignoring the off switch. 15 Playwright tests, including manifest and icon checks, a full animated reveal with no browser errors, and settings surviving a reload.
+- **Phase 5 (more judges): done.**
+  - **Fallback chain on the server:** Groq (free), then **Gemini** (free, through its OpenAI-compatible endpoint), then optional paid **Claude** (Messages API) or **OpenAI**, each only if its key is set. The order can be changed with `JUDGE_PROVIDERS`, and models with `*_MODEL`.
+  - **Daily limits** protect the free quotas: 30 judgments per phone and 800 in total per UTC day by default. They're counted atomically in Postgres (`supabase/migrations/…_judge_usage.sql`, which only the Edge Function's service role can call). If the counter fails, judging still works. Over the limit, the app explains it in Couple Jury mode and suggests an own key.
+  - **Bring your own key:** in Settings, Groq or Gemini; the key is checked by listing models, which uses no quota. It's stored in the phone's secure keystore (or this browser's storage on the web), and the phone then judges directly, falling back to the hosted judge if the key fails.
+  - **Panel mode** (opt-in): two different judges, scores averaged per criterion, good points merged, either judge's safety flag is enough; it counts as 2 against the limit.
+  - The app sends a random anonymous device id (`x-device-id`).
+  - Tests: 245 Jest tests (98% coverage), covering each adapter's exact request, the fallback order, panel averaging, limiter mapping, fail-open, 429 handling, key storage on phone and web, the Settings form, and a mutation check on ignoring the limit. 18 Playwright tests, including judging with an own Groq key straight from the browser (the shared server is never called), the daily-limit message, and the device id and panel sent to the server.
+
 - **Release:** `npx eas-cli@latest build -p android --profile preview` (APK) / `--profile production` (Play Store bundle).
 
 ## Verification

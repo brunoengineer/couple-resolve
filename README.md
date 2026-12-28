@@ -21,7 +21,7 @@ npm run android    # dev server for an Android device or emulator
 | File (git-ignored) | Copy from | Holds |
 |---|---|---|
 | `.env.local` | `.env.example` | Supabase URL and publishable key (public values used by the app) |
-| `supabase/functions/.env` | `supabase/functions/.env.example` | `GROQ_API_KEY` for the judge function (secret) |
+| `supabase/functions/.env` | `supabase/functions/.env.example` | AI keys for the judge function (secrets): `GROQ_API_KEY`, `GEMINI_API_KEY` (free backup), optional `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`, optional daily limits |
 
 ## Tests
 
@@ -43,7 +43,7 @@ npm run smoke:live   # checks the deployed Supabase function (run after each dep
 
 ## Deploying
 
-- **Judge function**: `npx supabase login`, `npx supabase link`, `npx supabase secrets set --env-file supabase/functions/.env`, `npm run functions:deploy`, then `npm run smoke:live`
+- **Judge function**: `npx supabase login`, `npx supabase link`, `npx supabase db push` (usage limits table), `npx supabase secrets set --env-file supabase/functions/.env`, `npm run functions:deploy`, then `npm run smoke:live`
 - **Web**: pushing to `main` runs CI. When every check passes, it publishes to `https://brunoengineer.github.io/couple-resolve/`
 - **Android APK**: `npx eas-cli@latest build -p android --profile preview`
 

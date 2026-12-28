@@ -7,6 +7,7 @@ import { Button } from '@/components/button';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Brand, Spacing } from '@/constants/theme';
+import { JudgeSettings } from '@/features/settings/judge-settings';
 import { useSettingsStore } from '@/features/settings/store';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -43,6 +44,8 @@ export default function SettingsScreen() {
       </View>
 
       <Button variant="secondary" label={t('settings.editNames')} onPress={() => router.push('/setup')} />
+
+      <JudgeSettings />
 
       <ThemedText type="smallBold">{t('settings.privacyTitle')}</ThemedText>
       <View style={styles.list} testID="privacy">

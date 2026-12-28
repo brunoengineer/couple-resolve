@@ -2,13 +2,10 @@ import { act, fireEvent, screen } from 'expo-router/testing-library';
 
 import { useCoupleStore } from '@/features/couple/store';
 import { SUSPENSE_MS } from '@/features/reveal/steps';
-import { judgeDebate, JudgeUnavailableError } from '@/services/judge';
+import { judgeDebate, JudgeLimitError, JudgeUnavailableError } from '@/services/judge';
 import { makeVerdict, renderApp, resetApp } from '@/test-utils';
 
-jest.mock('@/services/judge', () => {
-  class JudgeUnavailableError extends Error {}
-  return { JudgeUnavailableError, judgeDebate: jest.fn() };
-});
+jest.mock('@/services/judge', () => require('@/test-utils/judge-mock'));
 const mockJudge = judgeDebate as jest.MockedFunction<typeof judgeDebate>;
 
 const ARG_ANA = 'Pizza: we had sushi twice this week and pizza is cheaper.';
@@ -209,6 +206,22 @@ describe('Couple Jury fallback', () => {
     await press('See details');
     expect(await screen.findByText('Judged by: Couple Jury')).toBeOnTheScreen();
     expect(useCoupleStore.getState().history[0].verdict.mode).toBe('jury');
+  });
+});
+
+describe('Daily limit', () => {
+  it('explains that today’s free AI judging is used up and suggests an own key', async () => {
+    mockJudge.mockRejectedValue(new JudgeLimitError('device'));
+    await playBothTurns();
+    expect(await screen.findByText("Bia, score Ana's argument")).toBeOnTheScreen();
+    expect(screen.getByTestId('jury-intro')).toHaveTextContent(/free AI judging is used up/);
+    expect(screen.getByTestId('jury-intro')).toHaveTextContent(/own free AI key in Settings/);
+  });
+
+  it('keeps the usual message when the AI is simply unavailable', async () => {
+    mockJudge.mockRejectedValue(new JudgeUnavailableError('down'));
+    await playBothTurns();
+    expect(await screen.findByTestId('jury-intro')).toHaveTextContent(/AI judge is unavailable/);
   });
 });
 

@@ -7,10 +7,7 @@ import i18n from '@/i18n';
 import { judgeDebate } from '@/services/judge';
 import { makeVerdict, renderApp, resetApp } from '@/test-utils';
 
-jest.mock('@/services/judge', () => {
-  class JudgeUnavailableError extends Error {}
-  return { JudgeUnavailableError, judgeDebate: jest.fn() };
-});
+jest.mock('@/services/judge', () => require('@/test-utils/judge-mock'));
 const mockJudge = judgeDebate as jest.MockedFunction<typeof judgeDebate>;
 
 const press = async (name: string | RegExp) => fireEvent.press(await screen.findByRole('button', { name }));

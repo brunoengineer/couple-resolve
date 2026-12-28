@@ -44,7 +44,11 @@ export function JuryStep({ debate }: { debate: DebateState }) {
         {t('jury.unavailable')}
       </ThemedText>
       <ThemedText type="subtitle">{t('jury.title', { juror, name })}</ThemedText>
-      {debate.index === 0 ? <ThemedText themeColor="textSecondary">{t('jury.intro')}</ThemedText> : null}
+      {debate.index === 0 ? (
+        <ThemedText themeColor="textSecondary" testID="jury-intro">
+          {debate.judgeError === 'limit' ? t('jury.introLimit') : t('jury.intro')}
+        </ThemedText>
+      ) : null}
       <View style={[styles.argument, { backgroundColor: theme.backgroundElement }]}>
         <ThemedText type="small" themeColor="textSecondary">
           {debate.topic}

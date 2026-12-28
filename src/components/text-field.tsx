@@ -13,6 +13,7 @@ export function TextField({
   error,
   maxLength,
   autoFocus,
+  secure = false,
 }: {
   label: string;
   value: string;
@@ -22,6 +23,8 @@ export function TextField({
   error?: string;
   maxLength?: number;
   autoFocus?: boolean;
+  /** Hides the text (passwords, API keys) and turns off autocorrect. */
+  secure?: boolean;
 }) {
   const theme = useTheme();
   return (
@@ -36,6 +39,9 @@ export function TextField({
         multiline={multiline}
         maxLength={maxLength}
         autoFocus={autoFocus}
+        secureTextEntry={secure}
+        autoCapitalize={secure ? 'none' : undefined}
+        autoCorrect={secure ? false : undefined}
         textAlignVertical={multiline ? 'top' : 'center'}
         style={[
           styles.input,

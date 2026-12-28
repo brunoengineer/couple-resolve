@@ -1,4 +1,4 @@
-import { fillNames, runJudge } from '../judge.ts';
+import { fillNames, runJudge, runPanel } from '../judge.ts';
 import { buildJudgeMessages } from '../prompt.ts';
 import { type JudgeProvider, groqProvider, ProviderError } from '../providers.ts';
 import { parseModelJson } from '../schema.ts';
@@ -133,5 +133,75 @@ describe('groqProvider', () => {
     expect(url).toBe('https://api.groq.com/openai/v1/chat/completions');
     expect((init.headers as Record<string, string>).Authorization).toBe('Bearer test-key');
     expect(JSON.parse(init.body as string).model).toBe('some-model');
+  });
+});
+
+describe('runPanel', () => {
+  /** A judge that gives every criterion the same score to A and to B, wherever they appear. */
+  const fixedJudge = (id: string, scoreA: number, scoreB: number, points: [string, string]): JudgeProvider => ({
+    id,
+    model: `${id}-model`,
+    async complete(messages) {
+      const user = messages[1].content;
+      const bIsFirst = user.indexOf('ARG-B') < user.indexOf('ARG-A');
+      const [one, two] = bIsFirst ? [scoreB, scoreA] : [scoreA, scoreB];
+      const [p1, p2] = bIsFirst ? [points[1], points[0]] : points;
+      return JSON.stringify({
+        scores: { '1': rubric(one), '2': rubric(two) },
+        strengths: { '1': [p1], '2': [p2] },
+        tips: { '1': 't1', '2': 't2' },
+        summary: `${id} summary`,
+        safetyFlag: false,
+      });
+    },
+  });
+
+  it('averages two judges criterion by criterion and merges their good points', async () => {
+    const v = await runPanel(
+      input,
+      [fixedJudge('groq', 90, 60, ['A strong', 'B ok']), fixedJudge('gemini', 70, 80, ['A clear', 'B kind'])],
+      { mode: 'hosted' },
+    );
+    expect(v.scores.a.logic).toBe(80); // (90 + 70) / 2
+    expect(v.scores.b.logic).toBe(70); // (60 + 80) / 2
+    expect(v.strengthsA).toEqual(['A strong', 'A clear']);
+    expect(v.strengthsB).toEqual(['B ok', 'B kind']);
+    expect(v.provider).toBe('groq+gemini');
+    expect(v.winner).toBe('a');
+  });
+
+  it('skips a failing judge and still asks two that work', async () => {
+    const v = await runPanel(
+      input,
+      [failingProvider('groq'), fixedJudge('gemini', 80, 80, ['x', 'y']), fixedJudge('anthropic', 60, 60, ['z', 'w'])],
+      { mode: 'hosted' },
+    );
+    expect(v.provider).toBe('gemini+anthropic');
+  });
+
+  it('uses a single judge alone when only one answers', async () => {
+    const v = await runPanel(input, [failingProvider('groq'), fixedJudge('gemini', 90, 60, ['x', 'y'])], {
+      mode: 'hosted',
+    });
+    expect(v.provider).toBe('gemini');
+    expect(v.scoreA).toBe(90);
+  });
+
+  it('pauses if either judge senses a real conflict', async () => {
+    const worried: JudgeProvider = {
+      id: 'gemini',
+      model: 'm',
+      async complete(messages) {
+        const ok = JSON.parse(await fixedJudge('x', 50, 50, ['a', 'b']).complete(messages));
+        return JSON.stringify({ ...ok, safetyFlag: true });
+      },
+    };
+    const v = await runPanel(input, [fixedJudge('groq', 90, 60, ['a', 'b']), worried], { mode: 'hosted' });
+    expect(v.safetyFlag).toBe(true);
+  });
+
+  it('throws when no judge answers, or none is configured', async () => {
+    await expect(runPanel(input, [failingProvider('one')], { mode: 'hosted' })).rejects.toThrow('[one]');
+    await expect(runPanel(input, [], { mode: 'hosted' })).rejects.toThrow('No judge providers');
   });
 });

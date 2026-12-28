@@ -9,7 +9,6 @@ function loadHostedJudge(env: Record<string, string | undefined>) {
   let mod!: typeof import('@/services/judge/hostedJudge');
   jest.isolateModules(() => {
     // A synchronous require is needed inside isolateModules to load a fresh copy.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     mod = require('@/services/judge/hostedJudge');
   });
   process.env = saved;
@@ -62,4 +61,23 @@ describe('hostedJudge', () => {
     });
     await expect(hostedJudge(input)).rejects.toBeInstanceOf(JudgeUnavailableError);
   });
+
+  it('sends the device id header and the panel choice', async () => {
+    const fetchMock = jest.fn(async () => Response.json({ winner: 'a' }));
+    global.fetch = fetchMock as unknown as typeof fetch;
+    const { hostedJudge } = loadHostedJudge(configured);
+    await hostedJudge(input, { deviceId: 'd-abc12345-xyz', panel: true });
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect((init.headers as Record<string, string>)['x-device-id']).toBe('d-abc12345-xyz');
+    expect(JSON.parse(init.body as string)).toEqual({ ...input, panel: true });
+  });
+
+  it.each(['device', 'global'] as const)('throws JudgeLimitError (%s) on HTTP 429', async (reason) => {
+    global.fetch = jest.fn(async () => Response.json({ error: 'Daily limit reached', reason }, { status: 429 })) as unknown as typeof fetch;
+    const { hostedJudge, JudgeLimitError } = loadHostedJudge(configured);
+    const err = await hostedJudge(input).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(JudgeLimitError);
+    expect((err as InstanceType<typeof JudgeLimitError>).reason).toBe(reason);
+  });
 });
+

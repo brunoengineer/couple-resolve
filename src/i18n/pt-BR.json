@@ -79,7 +79,8 @@
     "goodPoints": "O que {{name}} acertou? (um por linha)",
     "submit": "Enviar notas",
     "handoffTitle": "Agora passe o celular para {{name}}",
-    "handoffSubtitle": "{{name}} avalia o argumento de {{other}}."
+    "handoffSubtitle": "{{name}} avalia o argumento de {{other}}.",
+    "introLimit": "O juiz de IA gratuito de hoje acabou, então vocês são o júri. Dica: adicione sua própria chave gratuita de IA nas Configurações para continuar usando o juiz de IA."
   },
   "reveal": {
     "strengthsTitle": "O que {{name}} acertou",
@@ -175,9 +176,22 @@
       "Seus nomes, debates, prêmios e tickets ficam salvos só neste aparelho. Não há contas.",
       "Quando o juiz de IA é usado, o tema e os dois argumentos (nunca os seus nomes) são enviados por uma conexão segura ao nosso servidor e ao provedor de IA (Groq) para obter o veredito. Nós não os guardamos; o provedor os trata conforme a própria política de privacidade.",
       "A voz é transformada em texto pelo serviço de fala do seu celular ou navegador (Google). No navegador, isso precisa de internet.",
+      "Com sua própria chave de IA, o tema e os argumentos vão direto deste aparelho para esse provedor (Groq ou Google).",
       "O modo Júri do Casal funciona sem a IA e não envia nada."
     ],
     "disclaimer": "O Couple Resolve é só por diversão. Não é terapia, aconselhamento nem orientação profissional.",
-    "version": "Versão {{version}}"
+    "version": "Versão {{version}}",
+    "judgeTitle": "Juiz de IA",
+    "panel": "Modo painel: pedir a dois juízes de IA e fazer a média das notas",
+    "panelNote": "Mais justo, mas usa o dobro da cota diária gratuita.",
+    "byokTitle": "Sua própria chave de IA (opcional)",
+    "byokIntro": "Use sua própria chave gratuita para que seus debates nunca dependam do limite diário compartilhado. Crie uma em console.groq.com/keys (Groq) ou aistudio.google.com/apikey (Gemini).",
+    "byokKey": "Chave da API",
+    "byokSave": "Salvar e testar",
+    "byokRemove": "Remover minha chave",
+    "byokTesting": "Testando…",
+    "byokActive": "Usando sua própria chave {{provider}}.",
+    "byokInvalid": "Essa chave não funcionou. Confira e tente de novo.",
+    "byokWeb": "No navegador, a chave fica salva só neste navegador. No app do celular, ela vai para o cofre seguro do sistema."
   }
 }

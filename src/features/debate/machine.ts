@@ -30,7 +30,11 @@ export interface DebateState {
   verdict?: Verdict;
   /** Set when this debate's win earned a ticket (shown as "Ticket unlocked!" in the reveal). */
   ticketId?: string;
+  /** Why the AI judge couldn't answer (shown in Couple Jury mode). */
+  judgeError?: JudgeErrorKind;
 }
+
+export type JudgeErrorKind = 'limit' | 'unavailable';
 
 export const MIN_ARGUMENT_CHARS = 10;
 export const TIMER_OPTIONS = [60, 120, 180, 0] as const;
@@ -90,9 +94,9 @@ export function judgeSucceeded(s: DebateState, verdict: Verdict): DebateState {
 }
 
 /** The AI judge is unreachable: fall back to Couple Jury, starting with the first speaker's argument. */
-export function judgeFailed(s: DebateState): DebateState {
+export function judgeFailed(s: DebateState, reason: JudgeErrorKind = 'unavailable'): DebateState {
   expectPhase(s, 'judging');
-  return { ...s, index: 0, phase: 'jury' };
+  return { ...s, index: 0, phase: 'jury', judgeError: reason };
 }
 
 export function submitJury(s: DebateState, score: JuryScore): DebateState {

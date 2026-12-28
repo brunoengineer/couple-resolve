@@ -13,6 +13,7 @@ import SetupScreen from '@/app/setup';
 import { EMPTY_DATA, useCoupleStore } from '@/features/couple/store';
 import type { Couple } from '@/features/couple/types';
 import { useDebateStore } from '@/features/debate/store';
+import { clearByokKey } from '@/features/settings/byok-key';
 import { useSettingsStore } from '@/features/settings/store';
 import i18n from '@/i18n';
 
@@ -34,7 +35,8 @@ export const COUPLE: Couple = { nameA: 'Ana', nameB: 'Bia', language: 'en' };
 export async function resetApp(couple: Couple | null = COUPLE) {
   useCoupleStore.setState({ ...EMPTY_DATA, couple });
   useDebateStore.setState({ debate: null });
-  useSettingsStore.setState({ soundOn: true, hapticsOn: true });
+  useSettingsStore.setState({ soundOn: true, hapticsOn: true, panel: false, byokProvider: null });
+  await clearByokKey();
   await i18n.changeLanguage(couple?.language ?? 'en');
 }
 

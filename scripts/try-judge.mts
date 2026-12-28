@@ -1,14 +1,14 @@
-// Live check of the judge against Groq, without Supabase or Docker.
+// Live check of every configured AI judge (Groq, Gemini, ...), without Supabase or Docker.
 // Run: npm run try-judge
-// Reads GROQ_API_KEY from supabase/functions/.env (git-ignored).
+// Reads the AI keys from supabase/functions/.env (git-ignored).
 
+import { providersFromEnv } from '../supabase/functions/_shared/config.ts';
 import { runJudge } from '../supabase/functions/_shared/judge.ts';
-import { groqProvider } from '../supabase/functions/_shared/providers.ts';
 import type { JudgeInput } from '../supabase/functions/_shared/types.ts';
 
-const key = process.env.GROQ_API_KEY;
-if (!key) {
-  console.error('GROQ_API_KEY missing: create supabase/functions/.env (see .env.example)');
+const providers = providersFromEnv((name) => process.env[name]);
+if (providers.length === 0) {
+  console.error('No AI key found: create supabase/functions/.env (see .env.example)');
   process.exit(1);
 }
 
@@ -46,8 +46,7 @@ const samples: { name: string; input: JudgeInput }[] = [
   },
 ];
 
-const provider = groqProvider(key, process.env.GROQ_MODEL || undefined);
-
+for (const provider of providers)
 for (const { name, input } of samples) {
   const started = Date.now();
   try {

@@ -1,29 +1,33 @@
 // POST /functions/v1/judge
-// Body: { topic, language: "en" | "pt-BR", argumentA, argumentB }
-// Returns: Verdict (see ../_shared/types.ts). Logic and tests live in ../_shared/handler.ts.
+// Body: { topic, language: "en" | "pt-BR", argumentA, argumentB, panel?: boolean }
+// Header: x-device-id (random id from the app, for the per-device daily limit)
+// Returns: Verdict (see ../_shared/types.ts). Logic and tests live in ../_shared/.
 //
-// Secrets (local: supabase/functions/.env, production: `npx supabase secrets set`):
-//   GROQ_API_KEY  (required)
-//   GROQ_MODEL    (optional, default openai/gpt-oss-120b)
+// Secrets (local: supabase/functions/.env, production: `npx supabase secrets set ...`):
+//   GROQ_API_KEY       free, first choice
+//   GEMINI_API_KEY     free, backup when Groq is busy or down
+//   ANTHROPIC_API_KEY  optional, paid
+//   OPENAI_API_KEY     optional, paid
+//   *_MODEL            optional model overrides (GROQ_MODEL, GEMINI_MODEL, ...)
+//   JUDGE_PROVIDERS    optional order, e.g. "groq,gemini"
+//   JUDGE_DEVICE_DAILY_LIMIT / JUDGE_GLOBAL_DAILY_LIMIT   optional (default 30 / 800)
 
 import '@supabase/functions-js/edge-runtime.d.ts';
 import { withSupabase } from '@supabase/server';
 
+import { limitsFromEnv, providersFromEnv } from '../_shared/config.ts';
 import { handleJudgeRequest } from '../_shared/handler.ts';
-import { groqProvider, type JudgeProvider } from '../_shared/providers.ts';
+import { rpcLimiter } from '../_shared/limits.ts';
 
-function configuredProviders(): JudgeProvider[] {
-  const providers: JudgeProvider[] = [];
-  const groqKey = Deno.env.get('GROQ_API_KEY');
-  if (groqKey) providers.push(groqProvider(groqKey, Deno.env.get('GROQ_MODEL') || undefined));
-  // Phase 5: Gemini fallback, then optional Claude / OpenAI.
-  return providers;
-}
+const env = (name: string) => Deno.env.get(name);
 
 export default {
   // The app calls with the project's publishable key, which is safe to ship in the app.
   // withSupabase also answers CORS preflight requests for the web app.
-  fetch: withSupabase({ auth: ['publishable', 'secret'] }, (req) =>
-    handleJudgeRequest(req, configuredProviders()),
+  fetch: withSupabase({ auth: ['publishable', 'secret'] }, (req, ctx) =>
+    handleJudgeRequest(req, providersFromEnv(env), {
+      // ctx.supabaseAdmin uses the service role, the only role allowed to call judge_usage_hit.
+      limiter: rpcLimiter(ctx.supabaseAdmin, limitsFromEnv(env)),
+    }),
   ),
 };

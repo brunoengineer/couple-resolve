@@ -10,6 +10,11 @@ module.exports = defineConfig([
     ignores: ['dist/*', 'coverage/*', 'playwright-report/*', 'test-results/*'],
   },
   {
+    // Tests load mocks with require() inside jest.mock factories (the standard Jest pattern).
+    files: ['**/__tests__/**', 'src/test-utils/**'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     // Jest setup files run inside Jest, where `jest` is a global.
     files: ['jest/**/*.js'],
     languageOptions: { globals: { jest: 'readonly' } },

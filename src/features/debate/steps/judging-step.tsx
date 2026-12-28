@@ -6,7 +6,7 @@ import { Illustration } from '@/components/illustration';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Brand } from '@/constants/theme';
-import { judgeDebate } from '@/services/judge';
+import { judgeDebate, JudgeLimitError } from '@/services/judge';
 
 import type { DebateState } from '../machine';
 import { useDebateStore } from '../store';
@@ -28,7 +28,7 @@ export function JudgingStep({ debate }: { debate: DebateState }) {
       argumentB: debate.arguments.b ?? '',
     })
       .then((verdict) => succeeded(verdict))
-      .catch(() => failed());
+      .catch((err) => failed(err instanceof JudgeLimitError ? 'limit' : 'unavailable'));
   }, [debate, succeeded, failed]);
 
   return (

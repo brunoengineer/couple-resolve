@@ -18,7 +18,7 @@ const checks: { name: string; run: () => Promise<void> }[] = [
     async run() {
       const res = await fetch(url, {
         method: 'POST',
-        headers: { ...json, apikey: key },
+        headers: { ...json, apikey: key, 'x-device-id': 'smoke-test-device' },
         body: JSON.stringify({
           topic: 'Should we take the train or drive to the beach?',
           language: 'en',
@@ -32,6 +32,7 @@ const checks: { name: string; run: () => Promise<void> }[] = [
       assert(['a', 'b', 'draw'].includes(v.winner), `bad winner ${v.winner}`);
       assert(v.strengthsA.length > 0 && v.strengthsB.length > 0, 'both partners need good points');
       assert(v.winner === 'a', `the much stronger argument A should win, got ${v.winner} (${v.percentA}|${v.percentB})`);
+      console.log(`      judged by ${v.provider} (${v.model})`);
     },
   },
   {
