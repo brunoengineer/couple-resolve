@@ -1,0 +1,17 @@
+// https://docs.expo.dev/guides/using-eslint/
+const { defineConfig } = require('eslint/config');
+const expoConfig = require('eslint-config-expo/flat');
+const prettierConfig = require('eslint-config-prettier');
+
+module.exports = defineConfig([
+  expoConfig,
+  prettierConfig,
+  {
+    ignores: ['dist/*', 'coverage/*', 'playwright-report/*', 'test-results/*'],
+  },
+  {
+    // Deno entrypoints resolve imports through their own deno.json import map.
+    files: ['supabase/functions/*/index.ts'],
+    rules: { 'import/no-unresolved': 'off' },
+  },
+]);
