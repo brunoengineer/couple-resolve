@@ -1,9 +1,105 @@
 {
   "appName": "Couple Resolve",
+  "common": {
+    "next": "Próximo",
+    "back": "Voltar",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "home": "Início",
+    "partnerA": "Parceiro A",
+    "partnerB": "Parceiro B"
+  },
   "home": {
     "tagline": "Uma discordância, não uma briga. Deixe o juiz decidir quem tem o melhor argumento.",
     "start": "Começar um debate",
-    "comingSoon": "Os debates chegam na próxima atualização",
+    "history": "Histórico",
+    "editNames": "Editar nomes",
+    "scoreboard": "Placar",
+    "wins_zero": "{{count}} vitórias",
+    "wins_one": "{{count}} vitória",
+    "wins_other": "{{count}} vitórias",
+    "draws_zero": "{{count}} empates",
+    "draws_one": "{{count}} empate",
+    "draws_other": "{{count}} empates",
     "disclaimer": "Só por diversão, não é terapia."
+  },
+  "setup": {
+    "title": "Quem vai debater?",
+    "subtitle": "Os nomes ficam só neste aparelho.",
+    "nameA": "Nome do primeiro parceiro",
+    "nameB": "Nome do segundo parceiro",
+    "language": "Idioma",
+    "errorNames": "Digite dois nomes diferentes.",
+    "save": "Vamos lá"
+  },
+  "newDebate": {
+    "title": "Novo debate",
+    "topic": "Sobre o que vocês discordam?",
+    "topicPlaceholder": "ex.: Vamos passar o Natal com a sua família ou com a minha?",
+    "errorTopic": "Escreva o tema (pelo menos 3 caracteres).",
+    "whoFirst": "Quem fala primeiro?",
+    "coinFlip": "Tirar cara ou coroa",
+    "start": "Começar"
+  },
+  "turn": {
+    "title": "{{name}}, defenda-se!",
+    "topic": "Tema",
+    "placeholder": "Explique por que você tem razão. Motivos, exemplos e um pouco de justiça valem mais pontos.",
+    "label": "Argumento de {{name}}",
+    "minChars": "Pelo menos {{count}} caracteres.",
+    "submit": "Enviar meu argumento"
+  },
+  "handoff": {
+    "title": "Passe o celular para {{name}}",
+    "subtitle": "Nada de espiar! O argumento de {{other}} fica escondido.",
+    "ready": "Sou {{name}}, estou pronto(a)"
+  },
+  "judging": {
+    "title": "O juiz está pensando…",
+    "subtitle": "Pesando lógica, evidências e justiça."
+  },
+  "jury": {
+    "title": "{{juror}}, avalie o argumento de {{name}}",
+    "intro": "O juiz de IA está indisponível, então vocês são o júri. Sejam honestos!",
+    "unavailable": "Modo Júri do Casal",
+    "criteria": {
+      "logic": "Lógica",
+      "evidence": "Evidências",
+      "relevance": "Relevância",
+      "fairness": "Justiça",
+      "respect": "Respeito"
+    },
+    "goodPoints": "O que {{name}} acertou? (um por linha)",
+    "submit": "Enviar notas",
+    "handoffTitle": "Agora passe o celular para {{name}}",
+    "handoffSubtitle": "{{name}} avalia o argumento de {{other}}."
+  },
+  "reveal": {
+    "strengthsTitle": "O que {{name}} acertou",
+    "noStrengths": "Sem anotações desta vez, mas foi corajoso(a)!",
+    "suspenseTitle": "E o vencedor é…",
+    "revealButton": "Revelar!",
+    "winner": "{{name}} venceu!",
+    "tie": "Empate!",
+    "details": "Ver detalhes",
+    "summary": "Por quê",
+    "tips": "Dica para {{name}}",
+    "score": "{{name}}: {{score}} / 100",
+    "judgedBy": "Julgado por",
+    "judgedByAi": "Juiz de IA",
+    "judgedByJury": "Júri do Casal",
+    "rematch": "Novo debate",
+    "home": "Início"
+  },
+  "safety": {
+    "title": "Vamos dar uma pausa",
+    "body": "Isso parece mais do que uma discordância amigável. O app não é o lugar certo para resolver. Respirem e conversem quando os dois estiverem calmos.",
+    "home": "Voltar ao início"
+  },
+  "history": {
+    "title": "Histórico",
+    "empty": "Nenhum debate ainda. Comecem o primeiro!",
+    "draw": "Empate",
+    "winner": "{{name}} venceu"
   }
 }

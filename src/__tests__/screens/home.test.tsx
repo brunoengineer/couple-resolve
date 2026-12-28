@@ -1,30 +1,61 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, screen } from 'expo-router/testing-library';
 
-import HomeScreen from '@/app/index';
+import { useCoupleStore } from '@/features/couple/store';
 import i18n from '@/i18n';
+import { COUPLE, makeVerdict, renderApp, resetApp } from '@/test-utils';
+
+const saved = (id: string, winner: 'a' | 'b' | 'draw') => ({
+  id,
+  createdAt: '2026-12-28T10:00:00.000Z',
+  topic: `Topic ${id}`,
+  language: 'en' as const,
+  nameA: COUPLE.nameA,
+  nameB: COUPLE.nameB,
+  arguments: { a: 'x', b: 'y' },
+  verdict: makeVerdict({ winner }),
+});
 
 describe('Home screen', () => {
-  afterEach(async () => {
-    await i18n.changeLanguage('en');
+  beforeEach(() => resetApp());
+
+  it('sends a new couple to the setup screen first', async () => {
+    await resetApp(null);
+    await renderApp('/');
+    expect(screen).toHavePathname('/setup');
+    expect(await screen.findByText('Who is debating?')).toBeOnTheScreen();
   });
 
-  it('shows the app name, tagline and disclaimer in English', async () => {
-    await i18n.changeLanguage('en');
-    await render(<HomeScreen />);
-    expect(screen.getByText('Couple Resolve')).toBeOnTheScreen();
-    expect(screen.getByText(/A disagreement, not a fight/)).toBeOnTheScreen();
+  it('shows both names and the scoreboard', async () => {
+    useCoupleStore.setState({ history: [saved('1', 'a'), saved('2', 'a'), saved('3', 'b'), saved('4', 'draw')] });
+    await renderApp('/');
+    expect(await screen.findByText('Ana')).toBeOnTheScreen();
+    expect(screen.getByText('Bia')).toBeOnTheScreen();
+    expect(screen.getByText('2 wins')).toBeOnTheScreen();
+    expect(screen.getByText('1 win')).toBeOnTheScreen();
+    expect(screen.getByText('1 draw')).toBeOnTheScreen();
     expect(screen.getByText('Just for fun, not therapy.')).toBeOnTheScreen();
+    expect(screen.getByTestId('illustration-hero')).toBeOnTheScreen();
   });
 
-  it('shows the texts in Portuguese', async () => {
-    await i18n.changeLanguage('pt-BR');
-    await render(<HomeScreen />);
-    expect(screen.getByText('Começar um debate')).toBeOnTheScreen();
-    expect(screen.getByText('Só por diversão, não é terapia.')).toBeOnTheScreen();
+  it('opens the new-debate screen', async () => {
+    await renderApp('/');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Start a debate' }));
+    expect(screen).toHavePathname('/debate/new');
   });
 
-  it('keeps the start button disabled until debates exist (phase 2)', async () => {
-    await render(<HomeScreen />);
-    expect(screen.getByRole('button', { name: 'Start a debate' })).toBeDisabled();
+  it('opens history and the names editor', async () => {
+    await renderApp('/');
+    await fireEvent.press(await screen.findByRole('button', { name: 'History' }));
+    expect(screen).toHavePathname('/history');
+  });
+
+  it('is shown in Portuguese for a pt-BR couple', async () => {
+    await resetApp({ ...COUPLE, language: 'pt-BR' });
+    await renderApp('/');
+    expect(await screen.findByRole('button', { name: 'Começar um debate' })).toBeOnTheScreen();
+    // Regression: pt-BR plural rules treat 0 like 1, so this needs the _zero form ("0 vitórias", not "0 vitória").
+    expect(screen.getAllByText('0 vitórias')).toHaveLength(2);
+    expect(screen.getByText('0 empates')).toBeOnTheScreen();
+    await i18n.changeLanguage('en');
   });
 });

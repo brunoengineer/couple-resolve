@@ -1,9 +1,105 @@
 {
   "appName": "Couple Resolve",
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "home": "Home",
+    "partnerA": "Partner A",
+    "partnerB": "Partner B"
+  },
   "home": {
     "tagline": "A disagreement, not a fight. Let the judge decide who has the better argument.",
     "start": "Start a debate",
-    "comingSoon": "Debates arrive in the next update",
+    "history": "History",
+    "editNames": "Edit names",
+    "scoreboard": "Scoreboard",
+    "wins_zero": "{{count}} wins",
+    "wins_one": "{{count}} win",
+    "wins_other": "{{count}} wins",
+    "draws_zero": "{{count}} draws",
+    "draws_one": "{{count}} draw",
+    "draws_other": "{{count}} draws",
     "disclaimer": "Just for fun, not therapy."
+  },
+  "setup": {
+    "title": "Who is debating?",
+    "subtitle": "Names stay on this device.",
+    "nameA": "First partner's name",
+    "nameB": "Second partner's name",
+    "language": "Language",
+    "errorNames": "Enter two different names.",
+    "save": "Let's go"
+  },
+  "newDebate": {
+    "title": "New debate",
+    "topic": "What are you disagreeing about?",
+    "topicPlaceholder": "e.g. Should we spend Christmas with your family or mine?",
+    "errorTopic": "Write the topic (at least 3 characters).",
+    "whoFirst": "Who speaks first?",
+    "coinFlip": "Flip a coin",
+    "start": "Start"
+  },
+  "turn": {
+    "title": "{{name}}, defend yourself!",
+    "topic": "Topic",
+    "placeholder": "Explain why you are right. Reasons, examples, and a bit of fairness score best.",
+    "label": "{{name}}'s argument",
+    "minChars": "At least {{count}} characters.",
+    "submit": "Submit my argument"
+  },
+  "handoff": {
+    "title": "Hand the phone to {{name}}",
+    "subtitle": "No peeking! {{other}}'s argument stays hidden.",
+    "ready": "I'm {{name}}, I'm ready"
+  },
+  "judging": {
+    "title": "The judge is thinking…",
+    "subtitle": "Weighing logic, evidence and fairness."
+  },
+  "jury": {
+    "title": "{{juror}}, score {{name}}'s argument",
+    "intro": "The AI judge is unavailable, so you are the jury. Be honest!",
+    "unavailable": "Couple Jury mode",
+    "criteria": {
+      "logic": "Logic",
+      "evidence": "Evidence",
+      "relevance": "Relevance",
+      "fairness": "Fairness",
+      "respect": "Respect"
+    },
+    "goodPoints": "What did {{name}} get right? (one per line)",
+    "submit": "Submit scores",
+    "handoffTitle": "Now hand the phone to {{name}}",
+    "handoffSubtitle": "{{name}} scores {{other}}'s argument."
+  },
+  "reveal": {
+    "strengthsTitle": "What {{name}} got right",
+    "noStrengths": "No notes this time, but a brave effort!",
+    "suspenseTitle": "And the winner is…",
+    "revealButton": "Reveal!",
+    "winner": "{{name}} wins!",
+    "tie": "It's a tie!",
+    "details": "See details",
+    "summary": "Why",
+    "tips": "Tip for {{name}}",
+    "score": "{{name}}: {{score}} / 100",
+    "judgedBy": "Judged by",
+    "judgedByAi": "AI judge",
+    "judgedByJury": "Couple Jury",
+    "rematch": "New debate",
+    "home": "Home"
+  },
+  "safety": {
+    "title": "Let's take a pause",
+    "body": "This sounds like more than a friendly disagreement. The app isn't the right place to settle it. Take a breath, and talk when you both feel calm.",
+    "home": "Back home"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No debates yet. Start your first one!",
+    "draw": "Draw",
+    "winner": "{{name}} won"
   }
 }

@@ -9,6 +9,8 @@ const PORT = 4173;
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  // Capped to keep memory use modest on the dev machine.
+  workers: process.env.CI ? undefined : 2,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',

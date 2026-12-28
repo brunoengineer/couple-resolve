@@ -10,6 +10,11 @@ module.exports = defineConfig([
     ignores: ['dist/*', 'coverage/*', 'playwright-report/*', 'test-results/*'],
   },
   {
+    // Jest setup files run inside Jest, where `jest` is a global.
+    files: ['jest/**/*.js'],
+    languageOptions: { globals: { jest: 'readonly' } },
+  },
+  {
     // Deno entrypoints resolve imports through their own deno.json import map.
     files: ['supabase/functions/*/index.ts'],
     rules: { 'import/no-unresolved': 'off' },

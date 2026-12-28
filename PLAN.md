@@ -14,8 +14,8 @@ The folder `couple-resolve/` is empty, so this is a new project. Decisions made 
 
 ```
 ┌──────────── Expo app: Android APK  +  Web (PWA on GitHub Pages) ────────────┐
-│ Expo Router screens · Zustand state · storage layer (SQLite on native,      │
-│ IndexedDB on web) · expo-speech-recognition (Android recognizer on native,  │
+│ Expo Router screens · Zustand state · AsyncStorage (native storage on      │
+│ Android, localStorage on web) · expo-speech-recognition (Android recognizer on native,  │
 │ Web Speech API on web) · i18next (pt-BR/en) · Reanimated (result bar)       │
 │                                                                             │
 │ Judge modes:  [Hosted free AI] [Bring your own key] [Couple Jury, no AI]    │
@@ -75,7 +75,8 @@ interface JudgeProvider { id: string; judge(input: JudgeInput): Promise<RawVerdi
 10. **Rewards and tickets:** a custom reward catalog and a ticket wallet. Redeeming a ticket needs the other partner's confirmation.
 11. **History:** past debates with their verdicts.
 
-## Data model (local now, mirrored in Postgres in phase 2)
+## Data model (local now, mirrored in Postgres in phase 7)
+Stored with Zustand `persist` + AsyncStorage (`src/features/couple/store.ts`): the couple and the last 200 debates. SQLite isn't needed at this size; the store can move to it later without changing the screens.
 - `couple(id, partner_a_name, partner_b_name, language, wins_per_ticket, judge_mode)`
 - `debate(id, topic, language, first_speaker, status, created_at)`
 - `argument(id, debate_id, partner, round, transcript)`
@@ -130,7 +131,11 @@ Tests are a project premise. The project must progress without breaking what alr
 | Live AI quality | `npm run try-judge` (and the evaluation set below) | `scripts/` |
 
 ## Status
-- **Phase 1 (setup): done.** Expo SDK 58 app (Android + web), Home screen in pt-BR/en, the judge Edge Function with Groq checked live (about 1 s per verdict, prompt injection penalized), the full test stack with 42 Jest tests and 3 Playwright tests, the CI and GitHub Pages workflow, and EAS profiles.
+- **Phase 2 (MVP core): done.** Setup (names + language), Home with scoreboard, new debate (topic, who goes first or coin flip), typed turns with a no-peeking handoff, the hosted AI judge with automatic **Couple Jury** fallback (each partner scores the other on the 5 criteria with a 5-step 0–100 picker, plus good points), the safety pause, the basic **reveal sequence** (both partners' good points in random order → "And the winner is…" with a 2.5 s lock → winner + bar → details), and history.
+  - Decisions: the whole debate is **one route (`/debate`)** that renders the step for the current phase of a pure state machine (`src/features/debate/machine.ts`), so a URL can't jump into the middle of a debate. "Home" buttons use `router.dismissTo('/')` (a regression test guards against stacking duplicate Home screens).
+  - Artwork: emojis replaced by original illustrations of two non-gendered characters (coral = partner A, blue = partner B), generated locally with ComfyUI (FLUX.2 Klein 9B, a character reference image for consistency) in `assets/images/illustrations/`, plus the app icon, Android adaptive icon, splash and favicon in `assets/images/brand/`. All shown through `src/components/illustration.tsx`.
+  - Tests: 101 Jest tests (98% coverage), 7 Playwright tests including full debates with the judge mocked at the network level.
+- **Phase 1 (setup): done.** Expo SDK 58 app (Android + web), Home screen in pt-BR/en, the judge Edge Function with Groq checked live (about 1 s per verdict, prompt injection penalized), the full test stack with 42 Jest tests and 3 Playwright tests, the CI and GitHub Pages workflow, and EAS profiles. **Live:** web app at https://brunoengineer.github.io/couple-resolve/ (CI green), judge function on Supabase (`npm run smoke:live` green).
 
 ## Verification
 - **Unit tests (Jest):** scoring (0–100 criteria → overall score → bar percentages, draw threshold, Jury aggregation), ticket logic, debate state machine, **reveal state machine** (the winner can't be shown before the strengths and suspense steps, and the order of A/B strengths is random), judge mode selection and fallback.

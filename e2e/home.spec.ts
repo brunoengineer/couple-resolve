@@ -1,18 +1,28 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Home (web build)', () => {
-  test('loads under the GitHub Pages base path in English', async ({ page }) => {
-    await page.goto('./');
-    await expect(page.getByText('Couple Resolve')).toBeVisible();
+import { setupCouple } from './helpers';
+
+test.describe('First visit and Home (web build)', () => {
+  test('a new couple sets up names, then sees Home', async ({ page }) => {
+    await setupCouple(page);
+    await expect(page.getByText('Ana')).toBeVisible();
+    await expect(page.getByText('Bia')).toBeVisible();
     await expect(page.getByText('Just for fun, not therapy.')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Start a debate' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Start a debate' })).toBeEnabled();
   });
 
-  test('loads in Portuguese for a pt-BR browser', async ({ browser }) => {
+  test('names are remembered after reloading the page', async ({ page }) => {
+    await setupCouple(page);
+    await page.reload();
+    await expect(page.getByText('Scoreboard')).toBeVisible();
+    await expect(page.getByText('Bia')).toBeVisible();
+  });
+
+  test('setup is in Portuguese for a pt-BR browser', async ({ browser }) => {
     const context = await browser.newContext({ locale: 'pt-BR' });
     const page = await context.newPage();
     await page.goto('./');
-    await expect(page.getByText('Começar um debate')).toBeVisible();
+    await expect(page.getByText('Quem vai debater?')).toBeVisible();
     await context.close();
   });
 
@@ -20,8 +30,7 @@ test.describe('Home (web build)', () => {
     const errors: string[] = [];
     page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()));
     page.on('pageerror', (err) => errors.push(err.message));
-    await page.goto('./');
-    await expect(page.getByText('Couple Resolve')).toBeVisible();
+    await setupCouple(page);
     expect(errors).toEqual([]);
   });
 });
