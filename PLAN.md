@@ -177,7 +177,7 @@ Tests are a project premise. The project must progress without breaking what alr
   - a stern judge with a gavel, and a "cold war" back-to-back pair for the empty history;
   - the winner lounging with the ticket while the loser gives a massage, with a coral version made by swapping the colours on the CPU (`ticket-a/b`).
 
-  All illustrations were compressed to 256-colour PNGs (5.9 MB → 0.76 MB). The Home funny lines now change every 20 s (was 4.5 s), and there are 62 per language (42 more from the user, two made gender-neutral).
+  All illustrations were compressed to 256-colour PNGs (5.9 MB → 0.76 MB). The Home funny lines now stay 7–13 s each depending on their length (was 4.5 s, then a fixed 20 s that felt too long), and there are 62 per language (42 more from the user, two made gender-neutral).
 
 ## Verification
 - **Unit tests (Jest):** scoring (0–100 criteria → overall score → bar percentages, draw threshold, Jury aggregation), ticket logic, debate state machine, **reveal state machine** (the winner can't be shown before the strengths and suspense steps, and the order of A/B strengths is random), judge mode selection and fallback.
