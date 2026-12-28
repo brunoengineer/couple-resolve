@@ -1,5 +1,5 @@
 {
-  "appName": "Couple Resolve",
+  "appName": "Judgy",
   "common": {
     "next": "Next",
     "back": "Back",
@@ -10,7 +10,6 @@
     "partnerB": "Partner B"
   },
   "home": {
-    "tagline": "A disagreement, not a fight. Let the judge decide who has the better argument.",
     "start": "Start a debate",
     "history": "History",
     "editNames": "Edit names",
@@ -21,11 +20,32 @@
     "draws_zero": "{{count}} draws",
     "draws_one": "{{count}} draw",
     "draws_other": "{{count}} draws",
-    "disclaimer": "Just for fun, not therapy.",
     "rewards": "Rewards",
     "ticketsWaiting_one": "{{count}} ticket to use",
     "ticketsWaiting_other": "{{count}} tickets to use",
-    "settings": "Settings"
+    "settings": "Settings",
+    "taglines": [
+      "“I was right!” — David's last words. R.I.P.",
+      "This app was definitely not created to bring you happiness.",
+      "Some developers of this app lost their marriages building it for you. Be grateful.",
+      "There's no benefit to being right. Are you sure you want to proceed?",
+      "“Sometimes you have to show them who's the boss.” — Sara, David's wife",
+      "We recommend losing a few on purpose. (Or use that as an excuse after a losing streak.)",
+      "Winning an argument: 5 seconds of glory, 3 days of silence.",
+      "Our AI judge has never been married. That's why it's so calm.",
+      "Pro tip: “Fine.” is not an argument. The judge knows.",
+      "Being right is temporary. Being reminded of it is forever.",
+      "Studies show 100% of couples think they're the reasonable one.",
+      "Bring your best arguments. Leave your mother-in-law out of it.",
+      "Warning: winning too often may cause sudden “headaches” tonight.",
+      "Not a fight. Just a very passionate exchange of correct opinions.",
+      "Every argument has two sides: yours, and the wrong one.",
+      "Loading reasons why you're right… 99%… still loading.",
+      "Tickets earned here are not valid in court. Or at the in-laws'.",
+      "The couch is comfortable. Some of you will find out tonight.",
+      "Remember: you can win the argument and still lose the remote.",
+      "Judgy has seen things. Judgy does not forget."
+    ]
   },
   "setup": {
     "title": "Who is debating?",
@@ -179,7 +199,7 @@
       "With your own AI key, the topic and arguments go straight from this device to that provider (Groq, Google, OpenAI or Anthropic).",
       "Couple Jury mode works without the AI and sends nothing."
     ],
-    "disclaimer": "Couple Resolve is just for fun. It is not therapy, counselling or advice.",
+    "disclaimer": "Judgy settles friendly disagreements. Real problems deserve a real conversation.",
     "version": "Version {{version}}",
     "judgeTitle": "AI judge",
     "panel": "Panel mode: ask two AI judges and average their scores",

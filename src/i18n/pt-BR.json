@@ -1,5 +1,5 @@
 {
-  "appName": "Couple Resolve",
+  "appName": "Judgy",
   "common": {
     "next": "Próximo",
     "back": "Voltar",
@@ -10,7 +10,6 @@
     "partnerB": "Parceiro B"
   },
   "home": {
-    "tagline": "Uma discordância, não uma briga. Deixe o juiz decidir quem tem o melhor argumento.",
     "start": "Começar um debate",
     "history": "Histórico",
     "editNames": "Editar nomes",
@@ -21,11 +20,32 @@
     "draws_zero": "{{count}} empates",
     "draws_one": "{{count}} empate",
     "draws_other": "{{count}} empates",
-    "disclaimer": "Só por diversão, não é terapia.",
     "rewards": "Prêmios",
     "ticketsWaiting_one": "{{count}} ticket para usar",
     "ticketsWaiting_other": "{{count}} tickets para usar",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "taglines": [
+      "“Eu estava certo!” — últimas palavras do David. Descanse em paz.",
+      "Este app definitivamente não foi criado para trazer felicidade.",
+      "Alguns desenvolvedores deste app perderam o casamento fazendo ele para você. Seja grato.",
+      "Não existe nenhum benefício em estar certo. Tem certeza de que quer continuar?",
+      "“Às vezes a gente precisa mostrar quem manda.” — Sara, esposa do David",
+      "Recomendamos perder algumas de propósito. (Ou use isso como desculpa depois de uma sequência de derrotas.)",
+      "Ganhar uma discussão: 5 segundos de glória, 3 dias de silêncio.",
+      "Nosso juiz de IA nunca foi casado. Por isso ele é tão calmo.",
+      "Dica: “Tá bom.” não é argumento. O juiz sabe.",
+      "Estar certo é temporário. Ser lembrado disso é para sempre.",
+      "Pesquisas mostram que 100% dos casais acham que são o lado sensato.",
+      "Traga seus melhores argumentos. Deixe a sogra fora disso.",
+      "Atenção: ganhar com frequência pode causar “dor de cabeça” repentina à noite.",
+      "Não é uma briga. É só uma troca muito apaixonada de opiniões corretas.",
+      "Toda discussão tem dois lados: o seu e o errado.",
+      "Carregando motivos pelos quais você está certo… 99%… ainda carregando.",
+      "Tickets ganhos aqui não valem no tribunal. Nem na casa da sogra.",
+      "O sofá é confortável. Alguns de vocês vão descobrir hoje à noite.",
+      "Lembre-se: dá para ganhar a discussão e perder o controle remoto.",
+      "O Judgy já viu de tudo. O Judgy não esquece."
+    ]
   },
   "setup": {
     "title": "Quem vai debater?",
@@ -179,7 +199,7 @@
       "Com sua própria chave de IA, o tema e os argumentos vão direto deste aparelho para esse provedor (Groq, Google, OpenAI ou Anthropic).",
       "O modo Júri do Casal funciona sem a IA e não envia nada."
     ],
-    "disclaimer": "O Couple Resolve é só por diversão. Não é terapia, aconselhamento nem orientação profissional.",
+    "disclaimer": "O Judgy resolve discordâncias amigáveis. Problemas de verdade merecem uma conversa de verdade.",
     "version": "Versão {{version}}",
     "judgeTitle": "Juiz de IA",
     "panel": "Modo painel: pedir a dois juízes de IA e fazer a média das notas",

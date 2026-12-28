@@ -1,4 +1,4 @@
-# Couple Resolve: Project Plan
+# Judgy (formerly Couple Resolve): Project Plan
 
 ## Context
 A playful app for couples who have a **disagreement, not a fight**. One partner starts a "debate" on a topic. Each partner in turn speaks (or types) their reasons on the shared phone. A judge then scores both sides for logic and shows a result bar, for example **55% vs 45%**, with a short explanation. Wins add up, and after a set number of wins the winner earns a **ticket** for a couple reward (a massage, picking the movie, breakfast in bed, …).
@@ -165,6 +165,8 @@ Tests are a project premise. The project must progress without breaking what alr
   - Tests: 245 Jest tests (98% coverage), covering each adapter's exact request, the fallback order, panel averaging, limiter mapping, fail-open, 429 handling, key storage on phone and web, the Settings form, and a mutation check on ignoring the limit. 18 Playwright tests, including judging with an own Groq key straight from the browser (the shared server is never called), the daily-limit message, and the device id and panel sent to the server.
 
 - **Release:** `npx eas-cli@latest build -p android --profile preview` (APK) / `--profile production` (Play Store bundle).
+
+- **Renamed to Judgy (2026-12-28).** The name shown in the app, the browser tab, the installed app and the permission texts is now Judgy (the repo, the Expo slug and the `/couple-resolve/` web address stay). Under the name, Home shows a rotating funny line (20 per language, a new one every 4.5 s, starting at random). The "not therapy" line was removed from Home; Settings keeps one light line ("Real problems deserve a real conversation"). Next: livelier character art (angry when losing, proud when winning, ready to fight).
 
 ## Verification
 - **Unit tests (Jest):** scoring (0–100 criteria → overall score → bar percentages, draw threshold, Jury aggregation), ticket logic, debate state machine, **reveal state machine** (the winner can't be shown before the strengths and suspense steps, and the order of A/B strengths is random), judge mode selection and fallback.

@@ -35,7 +35,7 @@ describe('Settings screen', () => {
     expect(await screen.findByText(/saved only on this device/)).toBeOnTheScreen();
     expect(screen.getByText(/never your names/)).toBeOnTheScreen();
     expect(screen.getByText(/Couple Jury mode works without the AI and sends nothing/)).toBeOnTheScreen();
-    expect(screen.getByText(/not therapy/)).toBeOnTheScreen();
+    expect(screen.getByText(/Real problems deserve a real conversation/)).toBeOnTheScreen();
     expect(screen.getByText(/^Version /)).toBeOnTheScreen();
   });
 

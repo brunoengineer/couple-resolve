@@ -1,4 +1,4 @@
-# Couple Resolve: rules for working in this repo
+# Judgy (couple-resolve): rules for working in this repo
 
 See [PLAN.md](PLAN.md) for the product and architecture, and @AGENTS.md for Expo-specific rules.
 

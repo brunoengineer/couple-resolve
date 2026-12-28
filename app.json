@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Couple Resolve",
+    "name": "Judgy",
     "slug": "couple-resolve",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -23,8 +23,8 @@
     "web": {
       "output": "single",
       "favicon": "./assets/images/brand/favicon.png",
-      "name": "Couple Resolve",
-      "shortName": "Resolve",
+      "name": "Judgy",
+      "shortName": "Judgy",
       "themeColor": "#E8466C",
       "backgroundColor": "#FFF8F3"
     },
@@ -42,8 +42,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Couple Resolve uses the microphone so each partner can speak their argument.",
-          "speechRecognitionPermission": "Couple Resolve turns your spoken argument into text.",
+          "microphonePermission": "Judgy uses the microphone so each partner can speak their argument.",
+          "speechRecognitionPermission": "Judgy turns your spoken argument into text.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox",
             "com.google.android.tts"
@@ -54,7 +54,7 @@
         "expo-audio",
         {
           "enableBackgroundPlayback": false,
-          "microphonePermission": "Couple Resolve uses the microphone so each partner can speak their argument."
+          "microphonePermission": "Judgy uses the microphone so each partner can speak their argument."
         }
       ],
       "expo-secure-store"

@@ -1,4 +1,4 @@
-import { fireEvent, screen } from 'expo-router/testing-library';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 
 import { useCoupleStore } from '@/features/couple/store';
 import i18n from '@/i18n';
@@ -33,7 +33,8 @@ describe('Home screen', () => {
     expect(screen.getByText('2 wins')).toBeOnTheScreen();
     expect(screen.getByText('1 win')).toBeOnTheScreen();
     expect(screen.getByText('1 draw')).toBeOnTheScreen();
-    expect(screen.getByText('Just for fun, not therapy.')).toBeOnTheScreen();
+    expect(screen.getByText('Judgy')).toBeOnTheScreen();
+    expect(screen.queryByText(/therapy/i)).toBeNull();
     expect(screen.getByTestId('illustration-hero')).toBeOnTheScreen();
   });
 
@@ -56,6 +57,35 @@ describe('Home screen', () => {
     // Regression: pt-BR plural rules treat 0 like 1, so this needs the _zero form ("0 vitórias", not "0 vitória").
     expect(screen.getAllByText('0 vitórias')).toHaveLength(2);
     expect(screen.getByText('0 empates')).toBeOnTheScreen();
+    await i18n.changeLanguage('en');
+  });
+});
+
+describe('Home funny lines', () => {
+  beforeEach(async () => {
+    await resetApp();
+    jest.useFakeTimers();
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('rotates through the funny lines under the name', async () => {
+    const lines = (i18n.t('home.taglines', { returnObjects: true }) as string[]).slice();
+    await renderApp('/');
+    const tagline = await screen.findByTestId('tagline');
+    const first = lines.find((l) => tagline.props.children && JSON.stringify(tagline).includes(l.slice(0, 20)));
+    expect(first).toBeDefined();
+    await act(async () => {
+      jest.advanceTimersByTime(4600);
+    });
+    expect(JSON.stringify(screen.getByTestId('tagline'))).not.toContain(first!.slice(0, 20));
+  });
+
+  it('uses the Portuguese lines for a pt-BR couple', async () => {
+    await resetApp({ ...COUPLE, language: 'pt-BR' });
+    await renderApp('/');
+    const tagline = await screen.findByTestId('tagline');
+    const pt = i18n.getFixedT('pt-BR')('home.taglines', { returnObjects: true }) as string[];
+    expect(pt.some((l) => JSON.stringify(tagline).includes(l.slice(0, 20)))).toBe(true);
     await i18n.changeLanguage('en');
   });
 });

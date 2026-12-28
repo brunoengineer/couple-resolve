@@ -7,8 +7,20 @@ test.describe('First visit and Home (web build)', () => {
     await setupCouple(page);
     await expect(page.getByText('Ana')).toBeVisible();
     await expect(page.getByText('Bia')).toBeVisible();
-    await expect(page.getByText('Just for fun, not therapy.')).toBeVisible();
+    await expect(page.getByText('Judgy', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('tagline')).not.toBeEmpty();
+    await expect(page.getByText(/therapy/i)).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Start a debate' })).toBeEnabled();
+  });
+
+  test('the funny line under the name changes after a few seconds', async ({ page }) => {
+    await setupCouple(page);
+    const tagline = page.getByTestId('tagline');
+    // Wait for the first line to finish fading in before reading it.
+    await expect(tagline).toHaveText(/\S.{10,}/);
+    const first = (await tagline.textContent())!.trim();
+    await expect(tagline).not.toHaveText(first, { timeout: 7000 });
+    await expect(tagline).toHaveText(/\S.{10,}/);
   });
 
   test('names are remembered after reloading the page', async ({ page }) => {

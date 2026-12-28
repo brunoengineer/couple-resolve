@@ -1,4 +1,6 @@
-# Couple Resolve ⚖️💞
+# Judgy
+
+*(repository: couple-resolve)*
 
 A disagreement, not a fight. Each partner argues their side on a shared phone, an AI judge scores both arguments from 0 to 100 for logic, evidence, relevance, fairness and respect, and a suspenseful reveal shows who wins (e.g. **55 | 45**). Wins earn tickets for couple rewards.
 

@@ -1,6 +1,6 @@
 {
-  "short_name": "Couple Resolve",
-  "name": "Couple Resolve: settle friendly disagreements",
+  "short_name": "Judgy",
+  "name": "Judgy: who is right, really?",
   "description": "Each partner argues their side, a fair judge scores the logic, and wins earn couple rewards.",
   "icons": [
     { "src": "/couple-resolve/logo192.png", "type": "image/png", "sizes": "192x192" },

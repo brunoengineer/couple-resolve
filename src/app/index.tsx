@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/components/button';
 import { Illustration } from '@/components/illustration';
 import { ProgressDots } from '@/components/progress-dots';
+import { RotatingTagline } from '@/components/rotating-tagline';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Brand, Spacing } from '@/constants/theme';
@@ -46,9 +47,7 @@ export default function HomeScreen() {
         <ThemedText type="subtitle" style={styles.center}>
           {t('appName')}
         </ThemedText>
-        <ThemedText themeColor="textSecondary" style={styles.center}>
-          {t('home.tagline')}
-        </ThemedText>
+        <RotatingTagline lines={t('home.taglines', { returnObjects: true }) as string[]} />
       </View>
 
       <View style={[styles.board, { backgroundColor: theme.backgroundElement }]} testID="scoreboard">
@@ -88,9 +87,6 @@ export default function HomeScreen() {
         </ThemedText>
       ) : null}
 
-      <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
-        {t('home.disclaimer')}
-      </ThemedText>
     </Screen>
   );
 }
