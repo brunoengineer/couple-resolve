@@ -16,6 +16,7 @@ import '@supabase/functions-js/edge-runtime.d.ts';
 import { withSupabase } from '@supabase/server';
 
 import { limitsFromEnv, providersFromEnv } from '../_shared/config.ts';
+import { CORS_HEADERS } from '../_shared/cors.ts';
 import { handleJudgeRequest } from '../_shared/handler.ts';
 import { rpcLimiter } from '../_shared/limits.ts';
 
@@ -23,8 +24,8 @@ const env = (name: string) => Deno.env.get(name);
 
 export default {
   // The app calls with the project's publishable key, which is safe to ship in the app.
-  // withSupabase also answers CORS preflight requests for the web app.
-  fetch: withSupabase({ auth: ['publishable', 'secret'] }, (req, ctx) =>
+  // withSupabase also answers CORS preflight requests for the web app, with our full header list.
+  fetch: withSupabase({ auth: ['publishable', 'secret'], cors: { headers: CORS_HEADERS } }, (req, ctx) =>
     handleJudgeRequest(req, providersFromEnv(env), {
       // ctx.supabaseAdmin uses the service role, the only role allowed to call judge_usage_hit.
       limiter: rpcLimiter(ctx.supabaseAdmin, limitsFromEnv(env)),

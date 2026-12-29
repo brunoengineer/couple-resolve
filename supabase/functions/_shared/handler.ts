@@ -1,4 +1,5 @@
 import { runJudge, runPanel } from './judge.ts';
+import { DEVICE_ID_HEADER } from './cors.ts';
 import { cleanDeviceId, type UsageLimiter } from './limits.ts';
 import type { JudgeProvider } from './providers.ts';
 import { judgeInputSchema } from './schema.ts';
@@ -42,7 +43,7 @@ export async function handleJudgeRequest(
 
   if (options.limiter) {
     try {
-      const result = await options.limiter.hit(cleanDeviceId(req.headers.get('x-device-id')), panel ? 2 : 1);
+      const result = await options.limiter.hit(cleanDeviceId(req.headers.get(DEVICE_ID_HEADER)), panel ? 2 : 1);
       if (!result.allowed) {
         return Response.json({ error: 'Daily limit reached', reason: result.reason }, { status: 429 });
       }

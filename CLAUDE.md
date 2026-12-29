@@ -40,4 +40,4 @@ The project must move forward without breaking what already works.
 - **New screen → stale route types locally.** `typedRoutes` types live in `.expo/types/router.d.ts` (git-ignored, absent in CI) and are only refreshed by the dev server. After adding a file to `src/app/`, run `npx expo start` once (a few seconds is enough), or the local typecheck rejects the new route.
 - **Animations in Jest** use Reanimated's resolver (`react-native-reanimated/jest/resolver.js`) plus `setUpTests()` in `jest/setup-after-env.js`. Elements hidden from accessibility (e.g. the decorative swinging bar) need `{ includeHiddenElements: true }` in queries.
 - **Sounds in Jest** load as `{ testUri: 'name.wav' }` (`jest/file-name-transform.js`); `playedSounds()` in `src/test-utils` lists what played, in order.
-
+- **New request header → add it to `supabase/functions/_shared/cors.ts`.** Browsers block any header the server doesn't list, and Playwright's mocked routes skip that check, so only `hostedJudge.test.ts` (CORS test) and `npm run smoke:live` catch it. (This broke the web app's AI judge once: `x-device-id` was missing.)

@@ -1,3 +1,4 @@
+import { DEVICE_ID_HEADER } from '@shared/cors.ts';
 import type { JudgeInput, Verdict } from '@shared/types.ts';
 
 /**
@@ -33,7 +34,7 @@ export async function hostedJudge(
       headers: {
         'Content-Type': 'application/json',
         apikey: PUBLISHABLE_KEY,
-        ...(deviceId ? { 'x-device-id': deviceId } : {}),
+        ...(deviceId ? { [DEVICE_ID_HEADER]: deviceId } : {}),
       },
       body: JSON.stringify({ ...input, ...(panel ? { panel: true } : {}) }),
       signal: AbortSignal.timeout(timeoutMs),

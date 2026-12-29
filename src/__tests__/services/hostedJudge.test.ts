@@ -81,3 +81,20 @@ describe('hostedJudge', () => {
   });
 });
 
+
+describe('CORS (regression: browsers blocked the x-device-id header)', () => {
+  it('every header the web app sends is in the server’s allowed list', async () => {
+    const fetchMock = jest.fn(async () => Response.json({ winner: 'a' }));
+    global.fetch = fetchMock as unknown as typeof fetch;
+    const { hostedJudge } = loadHostedJudge(configured);
+    await hostedJudge(input, { deviceId: 'd-abc12345-xyz', panel: true });
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const sent = Object.keys(init.headers as Record<string, string>).map((h) => h.toLowerCase());
+
+    const { CORS_HEADERS } = require('@shared/cors.ts');
+    const allowed = (CORS_HEADERS['Access-Control-Allow-Headers'] as string).split(',').map((h) => h.trim().toLowerCase());
+    for (const header of sent) expect(allowed).toContain(header);
+    expect(CORS_HEADERS['Access-Control-Allow-Origin']).toBe('*');
+    expect(CORS_HEADERS['Access-Control-Allow-Methods']).toContain('POST');
+  });
+});

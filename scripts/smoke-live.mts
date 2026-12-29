@@ -57,12 +57,13 @@ const checks: { name: string; run: () => Promise<void> }[] = [
         headers: {
           Origin: 'https://brunoengineer.github.io',
           'Access-Control-Request-Method': 'POST',
-          'Access-Control-Request-Headers': 'apikey,content-type',
+          // Every header the app sends (regression: x-device-id was missing, so browsers blocked the call).
+          'Access-Control-Request-Headers': 'apikey,content-type,x-device-id',
         },
       });
       assert(res.ok, `preflight failed with ${res.status}`);
-      const allowed = res.headers.get('access-control-allow-headers') ?? '';
-      assert(allowed.includes('apikey'), 'apikey header must be allowed');
+      const allowed = (res.headers.get('access-control-allow-headers') ?? '').toLowerCase();
+      for (const h of ['apikey', 'content-type', 'x-device-id']) assert(allowed.includes(h), `${h} header must be allowed`);
     },
   },
 ];
